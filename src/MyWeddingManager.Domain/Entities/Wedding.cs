@@ -1,5 +1,4 @@
-﻿
-using MyWeddingManager.Domain.Entities;
+﻿using MyWeddingManager.Domain.Entities;
 
 namespace MyWeddingManager.Domain;
 
@@ -9,7 +8,7 @@ public class Wedding
     public string Title { get; private set; } = string.Empty;
     public DateTime? Date { get; private set; }
     public ICollection<Guest>? Guests { get; private set; }
-    public ICollection<Expense>? Expenses { get; private set; }
+    public ICollection<Expense>? Expenses { get; private set; } = new List<Expense>();
     public ICollection<Table>? Tables { get; private set; }
     public Wedding() { } // EF Core
 

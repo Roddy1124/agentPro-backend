@@ -1,0 +1,15 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace MyWeddingManager.Application.Common.DTOS
+{
+    public class ExpenseDTO
+    {
+        public string Title { get; set; } = string.Empty;
+        public decimal Amount { get; set; } = 0;
+        public DateTime? PaymentDueDate { get; set; }
+        public String Status { get; set; }
+    }
+}
