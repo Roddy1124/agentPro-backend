@@ -17,7 +17,7 @@ namespace MyWeddingManager.Infrastructure.Repositories
         public async Task<Wedding?> GetWeddingById(int id)
         {
             return await dbContext.Weddings
-            .Include(t => t.Expenses)
+            .Include(w => w.Expenses)
             .FirstOrDefaultAsync(w => w.Id == id);
         }
     }

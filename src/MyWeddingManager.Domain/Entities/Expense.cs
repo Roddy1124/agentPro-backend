@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace MyWeddingManager.Domain.Entities
 {
-    public static class ExpenseStaus
+    public static class ExpenseStatus
     {
         public const string Paid = "paid";
         public const string Unpaid = "unpaid";
@@ -14,10 +14,9 @@ namespace MyWeddingManager.Domain.Entities
         public string Title { get; private set; } = string.Empty;
         public decimal Amount { get; private set; } = 0;
         public DateTime? PaymentDueDate { get; private set; }
-        public String Status { get; private set; } = ExpenseStaus.Unpaid;
+        public String Status { get; private set; } = ExpenseStatus.Unpaid;
         public required int IdWedding { get; init; }
 
-        [JsonIgnore]
         public Wedding? Wedding { get; init; }
 
         public Expense() { } //EF

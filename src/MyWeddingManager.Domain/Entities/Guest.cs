@@ -17,7 +17,7 @@ public class Guest
     public string? Lastname { get; private set; }
     public string Status { get; private set; } = GuestStatus.Maybe;
     public int? IdTable { get; set; }
-    [JsonIgnore]
+
     public Table? Table { get; set; }
     public required int IdWedding { get; init; }
     public Wedding? Wedding { get; init; }

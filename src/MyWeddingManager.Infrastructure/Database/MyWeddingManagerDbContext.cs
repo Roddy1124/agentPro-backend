@@ -111,7 +111,7 @@ public class MyWeddingManagerDbContext : DbContext
             entity.Property(e => e.Status)
                 .IsRequired()
                 .HasMaxLength(50)
-                .HasDefaultValue(ExpenseStaus.Unpaid);
+                .HasDefaultValue(ExpenseStatus.Unpaid);
 
             entity.HasOne(e => e.Wedding)
                 .WithMany(w => w.Expenses)
