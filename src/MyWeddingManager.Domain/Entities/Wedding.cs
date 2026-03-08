@@ -1,5 +1,4 @@
-﻿using System.Text.Json.Serialization;
-using MyWeddingManager.Domain.Entities;
+﻿using MyWeddingManager.Domain.Entities;
 
 namespace MyWeddingManager.Domain;
 

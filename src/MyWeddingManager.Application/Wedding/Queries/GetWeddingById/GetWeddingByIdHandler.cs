@@ -3,7 +3,6 @@ using MyWeddingManager.Application.Common.DTOS;
 using MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Contracts;
 using MyWeddingManager.Domain.Entities;
 using MyWeddingManager.Infrastructure.Interfaces;
-using System.Threading.Tasks;
 
 namespace src.MyWeddingManager.Application.Wedding.Queries.GetWedding
 {
@@ -28,13 +27,7 @@ namespace src.MyWeddingManager.Application.Wedding.Queries.GetWedding
                 Id = wedding.Id,
                 Title = wedding.Title,
                 Date = wedding.Date ?? DateTime.MinValue,
-                Expenses = wedding.Expenses.Select(e => new ExpenseDTO
-                {
-                    Title = e.Title,
-                    Amount = e.Amount,
-                    PaymentDueDate = e.PaymentDueDate,
-                    Status = e.Status
-                }).ToList(),
+                Expenses = Mapper.Map<List<ExpenseDTO>>(wedding.Expenses),
                 TotalAmount = wedding.GetTotalAmount()
             };
         }
