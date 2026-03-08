@@ -8,6 +8,8 @@ public class Wedding
     public string Title { get; private set; } = string.Empty;
     public DateTime? Date { get; private set; }
     public ICollection<Guest>? Guests { get; private set; }
+
+    public int nale;
     private Wedding() { } // EF Core
 
     public Wedding(int id, string title, DateTime date)
