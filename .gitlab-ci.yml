@@ -1,0 +1,18 @@
+stages:
+  - backend
+
+backend_build:
+  stage: backend
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  script:
+    - echo "📦 Restore backend"
+    - dotnet restore MyWeddingManager-backend/MyWeddingManager.sln
+
+    - echo "🏗️ Build backend"
+    - dotnet build MyWeddingManager-backend/MyWeddingManager.sln --configuration Release --no-restore
+
+  artifacts:
+    paths:
+      - MyWeddingManager-backend/**/bin/
+      - MyWeddingManager-backend/**/obj/
+    expire_in: 1 week
