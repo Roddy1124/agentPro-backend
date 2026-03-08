@@ -145,9 +145,5 @@ public class MyWeddingManagerDbContext : DbContext
                  .OnDelete(DeleteBehavior.NoAction);
 
         });
-
-
-
-
     }
 }

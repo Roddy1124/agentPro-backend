@@ -1,5 +1,4 @@
-
-using System.Data;
+using System.Text.Json.Serialization;
 
 namespace MyWeddingManager.Domain.Entities
 {
@@ -17,6 +16,8 @@ namespace MyWeddingManager.Domain.Entities
         public DateTime? PaymentDueDate { get; private set; }
         public String Status { get; private set; } = ExpenseStaus.Unpaid;
         public required int IdWedding { get; init; }
+
+        [JsonIgnore]
         public Wedding? Wedding { get; init; }
 
         public Expense() { } //EF

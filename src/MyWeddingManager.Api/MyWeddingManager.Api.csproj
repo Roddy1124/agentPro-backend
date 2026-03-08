@@ -20,6 +20,7 @@
   <ItemGroup>
     <ProjectReference Include="..\MyWeddingManager.Infrastructure\MyWeddingManager.Infrastructure.csproj" />
     <ProjectReference Include="..\MyWeddingManager.Domain\MyWeddingManager.Domain.csproj" />
+    <ProjectReference Include="..\MyWeddingManager.Application\MyWeddingManager.Application.csproj" />
   </ItemGroup>
 
 </Project>
