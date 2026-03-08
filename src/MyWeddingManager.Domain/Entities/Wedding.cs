@@ -1,4 +1,5 @@
-﻿using MyWeddingManager.Domain.Entities;
+﻿
+using MyWeddingManager.Domain.Entities;
 
 namespace MyWeddingManager.Domain;
 
@@ -8,9 +9,9 @@ public class Wedding
     public string Title { get; private set; } = string.Empty;
     public DateTime? Date { get; private set; }
     public ICollection<Guest>? Guests { get; private set; }
-
-    public int nale;
-    private Wedding() { } // EF Core
+    public ICollection<Expense>? Expenses { get; private set; }
+    public ICollection<Table>? Tables { get; private set; }
+    public Wedding() { } // EF Core
 
     public Wedding(int id, string title, DateTime date)
     {
@@ -18,5 +19,34 @@ public class Wedding
         Title = title;
         Date = date;
         Guests = new List<Guest>();
+        Expenses = new List<Expense>();
+        Tables = new List<Table>();
+    }
+
+    public void UpdateTitle(String title)
+    {
+        this.Title = title;
+    }
+
+    public void UpdateDate(DateTime date)
+    {
+        this.Date = date;
+    }
+    public decimal GetTotalAmount()
+    {
+        if (Expenses == null)
+            return 0;
+
+        return Expenses.Sum(e => e.Amount);
+    }
+
+    public void AddGuest(Guest guest)
+    {
+        Guests?.Add(guest);
+    }
+
+    public void AddExpense(Expense expense)
+    {
+        Expenses?.Add(expense);
     }
 }

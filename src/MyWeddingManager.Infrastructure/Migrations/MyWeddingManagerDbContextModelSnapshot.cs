@@ -22,6 +22,45 @@ namespace MyWeddingManager.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("MyWeddingManager.Domain.Entities.Expense", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("IdWedding")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("PaymentDueDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("unpaid");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdWedding");
+
+                    b.ToTable("Expense", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Guest_Status", "Status IN ('paid', 'unpaid')");
+                        });
+                });
+
             modelBuilder.Entity("MyWeddingManager.Domain.Entities.Guest", b =>
                 {
                     b.Property<int>("Id")
@@ -34,6 +73,9 @@ namespace MyWeddingManager.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("IdTable")
+                        .HasColumnType("int");
 
                     b.Property<int>("IdWedding")
                         .HasColumnType("int");
@@ -51,12 +93,38 @@ namespace MyWeddingManager.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("IdTable");
+
                     b.HasIndex("IdWedding");
 
                     b.ToTable("Guest", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Guest_Status", "Status IN ('present', 'maybe', 'not_present')");
+                            t.HasCheckConstraint("CK_Guest_Status", "Status IN ('present', 'maybe', 'not_present')")
+                                .HasName("CK_Guest_Status1");
                         });
+                });
+
+            modelBuilder.Entity("MyWeddingManager.Domain.Entities.Table", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("IdWedding")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdWedding");
+
+                    b.ToTable("Table", (string)null);
                 });
 
             modelBuilder.Entity("MyWeddingManager.Domain.Wedding", b =>
@@ -80,10 +148,10 @@ namespace MyWeddingManager.Infrastructure.Migrations
                     b.ToTable("Wedding", (string)null);
                 });
 
-            modelBuilder.Entity("MyWeddingManager.Domain.Entities.Guest", b =>
+            modelBuilder.Entity("MyWeddingManager.Domain.Entities.Expense", b =>
                 {
                     b.HasOne("MyWeddingManager.Domain.Wedding", "Wedding")
-                        .WithMany("Guests")
+                        .WithMany("Expenses")
                         .HasForeignKey("IdWedding")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -91,9 +159,47 @@ namespace MyWeddingManager.Infrastructure.Migrations
                     b.Navigation("Wedding");
                 });
 
-            modelBuilder.Entity("MyWeddingManager.Domain.Wedding", b =>
+            modelBuilder.Entity("MyWeddingManager.Domain.Entities.Guest", b =>
+                {
+                    b.HasOne("MyWeddingManager.Domain.Entities.Table", "Table")
+                        .WithMany("Guests")
+                        .HasForeignKey("IdTable")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("MyWeddingManager.Domain.Wedding", "Wedding")
+                        .WithMany("Guests")
+                        .HasForeignKey("IdWedding")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Table");
+
+                    b.Navigation("Wedding");
+                });
+
+            modelBuilder.Entity("MyWeddingManager.Domain.Entities.Table", b =>
+                {
+                    b.HasOne("MyWeddingManager.Domain.Wedding", "Wedding")
+                        .WithMany("Tables")
+                        .HasForeignKey("IdWedding")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Wedding");
+                });
+
+            modelBuilder.Entity("MyWeddingManager.Domain.Entities.Table", b =>
                 {
                     b.Navigation("Guests");
+                });
+
+            modelBuilder.Entity("MyWeddingManager.Domain.Wedding", b =>
+                {
+                    b.Navigation("Expenses");
+
+                    b.Navigation("Guests");
+
+                    b.Navigation("Tables");
                 });
 #pragma warning restore 612, 618
         }
