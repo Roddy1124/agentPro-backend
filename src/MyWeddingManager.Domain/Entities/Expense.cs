@@ -16,8 +16,9 @@ namespace MyWeddingManager.Domain.Entities
         public DateTime? PaymentDueDate { get; private set; }
         public String Status { get; private set; } = ExpenseStatus.Unpaid;
         public required int IdWedding { get; init; }
-
         public Wedding? Wedding { get; init; }
+
+        //Rajouter une dépendance vers mari ou femme qui peut etre null si jamais si une depense commune 
 
         public Expense() { } //EF
 

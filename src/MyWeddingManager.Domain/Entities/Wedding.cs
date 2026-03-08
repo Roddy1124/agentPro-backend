@@ -10,6 +10,11 @@ public class Wedding
     public ICollection<Guest>? Guests { get; private set; }
     public ICollection<Expense>? Expenses { get; private set; } = new List<Expense>();
     public ICollection<Table>? Tables { get; private set; }
+
+    /// <summary>
+    /// Rajouter un capital de départ(Paid -> capital diminue)
+    /// Rajouter Mari et femme qui herite de Mariés ? 
+    /// </summary>
     public Wedding() { } // EF Core
 
     public Wedding(int id, string title, DateTime date)
