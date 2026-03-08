@@ -22,6 +22,43 @@ namespace MyWeddingManager.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("MyWeddingManager.Domain.Entities.Guest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Firstname")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("IdWedding")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Lastname")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)")
+                        .HasDefaultValue("maybe");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdWedding");
+
+                    b.ToTable("Guest", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Guest_Status", "Status IN ('present', 'maybe', 'not_present')");
+                        });
+                });
+
             modelBuilder.Entity("MyWeddingManager.Domain.Wedding", b =>
                 {
                     b.Property<int>("Id")
@@ -30,16 +67,33 @@ namespace MyWeddingManager.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("Date")
+                    b.Property<DateTime?>("Date")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Name")
+                    b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Wedding");
+                    b.ToTable("Wedding", (string)null);
+                });
+
+            modelBuilder.Entity("MyWeddingManager.Domain.Entities.Guest", b =>
+                {
+                    b.HasOne("MyWeddingManager.Domain.Wedding", "Wedding")
+                        .WithMany("Guests")
+                        .HasForeignKey("IdWedding")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Wedding");
+                });
+
+            modelBuilder.Entity("MyWeddingManager.Domain.Wedding", b =>
+                {
+                    b.Navigation("Guests");
                 });
 #pragma warning restore 612, 618
         }
