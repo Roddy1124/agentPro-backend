@@ -1,6 +1,6 @@
 
 
-namespace MyWeddingManager.Application.Common.DtoS
+namespace MyWeddingManager.Application.Common.Dtos
 {
     public class TableDto
     {

@@ -18,6 +18,8 @@ namespace MyWeddingManager.Infrastructure.Repositories
         {
             return await dbContext.Weddings
             .Include(w => w.Expenses)
+            .Include(w => w.Tables)
+            .Include(w => w.Guests)
             .FirstOrDefaultAsync(w => w.Id == id);
         }
     }

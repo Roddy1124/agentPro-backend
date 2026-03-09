@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace MyWeddingManager.Application.Common.DtoS
+namespace MyWeddingManager.Application.Common.Dtos
 {
     public class WeddingDto
     {
