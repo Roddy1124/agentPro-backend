@@ -1,7 +1,7 @@
 
 using src.MyWeddingManager.Application.Wedding.Queries.GetWedding;
 
-namespace src.MyWeddingManager.Application.Wedding
+namespace MyWeddingManager.Application
 {
     public class WeddingProcessor
     {

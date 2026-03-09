@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
+using MyWeddingManager.Application;
 using MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Mapper;
 using MyWeddingManager.Infrastructure;
 using MyWeddingManager.Infrastructure.Interfaces;
 using MyWeddingManager.Infrastructure.Repositories;
-using src.MyWeddingManager.Application.Wedding;
 using src.MyWeddingManager.Application.Wedding.Queries.GetWedding;
 
 var builder = WebApplication.CreateBuilder(args);
