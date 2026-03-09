@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace MyWeddingManager.Application.Common.DTOS
+namespace MyWeddingManager.Application.Common.Dtos
 {
-    public class ExpenseDTO
+    public class ExpenseDto
     {
         public string Title { get; set; } = string.Empty;
         public decimal Amount { get; set; } = 0;

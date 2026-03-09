@@ -1,5 +1,5 @@
 using AutoMapper;
-using MyWeddingManager.Application.Common.DTOS;
+using MyWeddingManager.Application.Common.Dtos;
 using MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Contracts;
 using MyWeddingManager.Domain.Entities;
 using MyWeddingManager.Infrastructure.Interfaces;
@@ -27,7 +27,7 @@ namespace src.MyWeddingManager.Application.Wedding.Queries.GetWedding
                 Id = wedding.Id,
                 Title = wedding.Title,
                 Date = wedding.Date ?? DateTime.MinValue,
-                Expenses = Mapper.Map<List<ExpenseDTO>>(wedding.Expenses),
+                Expenses = Mapper.Map<List<ExpenseDto>>(wedding.Expenses),
                 TotalAmount = wedding.GetTotalAmount()
             };
         }

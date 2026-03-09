@@ -1,6 +1,6 @@
 
 using AutoMapper;
-using MyWeddingManager.Application.Common.DTOS;
+using MyWeddingManager.Application.Common.Dtos;
 using MyWeddingManager.Domain.Entities;
 
 namespace MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Mapper
@@ -9,7 +9,7 @@ namespace MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Mapper
     {
         public ExpenseMapper()
         {
-            CreateMap<Expense, ExpenseDTO>();
+            CreateMap<Expense, ExpenseDto>();
         }
     }
 }
