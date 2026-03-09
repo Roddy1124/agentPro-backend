@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MyWeddingManager.Domain;
+using MyWeddingManager.Domain.constants;
 using MyWeddingManager.Domain.Entities;
 
 namespace MyWeddingManager.Infrastructure;

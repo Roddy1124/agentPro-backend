@@ -1,12 +1,8 @@
-using System.Text.Json.Serialization;
+using MyWeddingManager.Domain.constants;
 
 namespace MyWeddingManager.Domain.Entities
 {
-    public static class ExpenseStatus
-    {
-        public const string Paid = "paid";
-        public const string Unpaid = "unpaid";
-    }
+
     public class Expense
     {
 
