@@ -10,6 +10,7 @@ namespace MyWeddingManager.Application.Common.Dtos
         public string Title { get; set; } = string.Empty;
         public decimal Amount { get; set; } = 0;
         public DateTime? PaymentDueDate { get; set; }
-        public String Status { get; set; }
+        public string Status { get; set; }
+        public String Name { get; set; }
     }
 }

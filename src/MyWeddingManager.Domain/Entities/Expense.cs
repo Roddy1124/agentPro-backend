@@ -1,43 +1,68 @@
+// Domain/Entities/Expense.cs
 using MyWeddingManager.Domain.constants;
 
 namespace MyWeddingManager.Domain.Entities
 {
-
     public class Expense
     {
-
         public int Id { get; private set; }
         public string Title { get; private set; } = string.Empty;
-        public decimal Amount { get; private set; } = 0;
+        public decimal Amount { get; private set; }
         public DateTime? PaymentDueDate { get; private set; }
-        public String Status { get; private set; } = ExpenseStatus.Unpaid;
-        public required int IdWedding { get; init; }
-        public Wedding? Wedding { get; init; }
+        public string Status { get; private set; } = ExpenseStatus.Unpaid;
 
-        //Rajouter une dépendance vers mari ou femme qui peut etre null si jamais si une depense commune 
+        public int? IdPartner { get; private set; }
+        public Partner? Partner { get; private set; }
 
-        public Expense() { } //EF
+        public int IdWedding { get; private set; }
+        public Wedding? Wedding { get; private set; }
 
-        public Expense(int id, String title, decimal amount, DateTime paymentDueDate, int idWedding)
+        private Expense() { } // EF Core
+
+        public Expense(string title, decimal amount, DateTime? paymentDueDate, Partner partner)
         {
-            this.Id = id;
-            this.Title = title;
-            this.Amount = amount;
-            this.PaymentDueDate = paymentDueDate;
-            this.IdWedding = idWedding;
+
+            Title = title;
+            Amount = amount;
+            PaymentDueDate = paymentDueDate;
+            Partner = partner;
+            IdPartner = partner.Id;
         }
 
         public void UpdateAmount(decimal amount)
         {
-            this.Amount = amount;
+            Amount = amount;
         }
 
-        public void UpdateTitle(String title)
+        public void UpdateTitle(string title)
         {
-            this.Title = title;
+            Title = title;
         }
 
+        public void UpdatePaymentDueDate(DateTime? paymentDueDate)
+        {
+            PaymentDueDate = paymentDueDate;
+        }
+
+        public void MarkAsPaid()
+        {
+            Status = ExpenseStatus.Paid;
+        }
+
+        public void MarkAsUnpaid()
+        {
+            Status = ExpenseStatus.Unpaid;
+        }
+
+        public void AssignPartner(Partner partner)
+        {
+            IdPartner = partner.Id;
+        }
+
+        public void RemovePartner(Partner partner)
+        {
+            IdPartner = null;
+            Partner = null;
+        }
     }
-
-
 }
