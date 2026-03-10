@@ -1,9 +1,9 @@
 
 
-namespace MyWeddingManager.Application.Common.DTOS
+namespace MyWeddingManager.Application.Common.Dtos
 {
-    public class TableDTO
+    public class TableDto
     {
-        public String Title { get; private set; } = string.Empty;
+        public string Title { get; private set; } = string.Empty;
     }
 }

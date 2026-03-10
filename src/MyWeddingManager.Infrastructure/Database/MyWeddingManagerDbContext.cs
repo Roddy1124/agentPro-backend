@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using MyWeddingManager.Domain;
+using MyWeddingManager.Domain.constants;
 using MyWeddingManager.Domain.Entities;
 
 namespace MyWeddingManager.Infrastructure;
@@ -48,6 +49,11 @@ public class MyWeddingManagerDbContext : DbContext
                 .HasForeignKey(e => e.IdWedding)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            entity.HasMany(e => e.Partners)
+                .WithOne(e => e.Wedding)
+                .HasForeignKey(e => e.IdWedding)
+                .OnDelete(DeleteBehavior.Cascade);
+
         });
 
         // Guest
@@ -88,7 +94,7 @@ public class MyWeddingManagerDbContext : DbContext
             entity.ToTable("Expense", t =>
             {
                 t.HasCheckConstraint(
-                    "CK_Guest_Status",
+                    "CK_Partner_Status",
                     "Status IN ('paid', 'unpaid')"
                 );
             });
@@ -118,6 +124,11 @@ public class MyWeddingManagerDbContext : DbContext
                 .HasForeignKey(e => e.IdWedding)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            entity.HasOne(e => e.Partner)
+                .WithMany()
+                .HasForeignKey(e => e.IdPartner)
+                .OnDelete(DeleteBehavior.NoAction);
+
         });
 
         // Table
@@ -145,5 +156,37 @@ public class MyWeddingManagerDbContext : DbContext
                  .OnDelete(DeleteBehavior.NoAction);
 
         });
+
+        // Partner
+        modelBuilder.Entity<Partner>(entity =>
+        {
+            entity.ToTable("Partner", t =>
+            {
+                t.HasCheckConstraint(
+                    "CK_Partner_Role",
+                    "Role IN ('bride', 'groom')"
+                );
+            });
+
+            entity.HasKey(p => p.Id);
+
+            entity.Property(p => p.Firstname)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(p => p.Lastname)
+                .HasMaxLength(100);
+
+            entity.Property(p => p.Role)
+                .IsRequired()
+                .HasMaxLength(50);
+
+            entity.HasOne(p => p.Wedding)
+                .WithMany(w => w.Partners)
+                .HasForeignKey(p => p.IdWedding)
+                .OnDelete(DeleteBehavior.Cascade);
+
+        });
+
     }
 }

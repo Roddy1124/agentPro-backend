@@ -1,4 +1,5 @@
-﻿using MyWeddingManager.Domain.Entities;
+﻿using MyWeddingManager.Domain.constants;
+using MyWeddingManager.Domain.Entities;
 
 namespace MyWeddingManager.Domain;
 
@@ -7,29 +8,33 @@ public class Wedding
     public int Id { get; private set; }
     public string Title { get; private set; } = string.Empty;
     public DateTime? Date { get; private set; }
-    public ICollection<Guest>? Guests { get; private set; }
+    public decimal Budget { get; private set; } = 0;
+    public ICollection<Partner> Partners { get; private set; } = new List<Partner>();
+    public ICollection<Guest>? Guests { get; private set; } = new List<Guest>();
     public ICollection<Expense>? Expenses { get; private set; } = new List<Expense>();
-    public ICollection<Table>? Tables { get; private set; }
+    public ICollection<Table>? Tables { get; private set; } = new List<Table>();
+
     public Wedding() { } // EF Core
 
-    public Wedding(int id, string title, DateTime date)
+    public Wedding(string title, DateTime date, decimal budget)
     {
-        Id = id;
         Title = title;
         Date = date;
-        Guests = new List<Guest>();
-        Expenses = new List<Expense>();
-        Tables = new List<Table>();
+        Budget = budget;
     }
 
-    public void UpdateTitle(String title)
+    public void UpdateBudget(decimal budget)
     {
-        this.Title = title;
+        Budget = budget;
+    }
+    public void UpdateTitle(string title)
+    {
+        Title = title;
     }
 
     public void UpdateDate(DateTime date)
     {
-        this.Date = date;
+        Date = date;
     }
     public decimal GetTotalAmount()
     {
@@ -47,5 +52,17 @@ public class Wedding
     public void AddExpense(Expense expense)
     {
         Expenses?.Add(expense);
+    }
+
+    public void AddPartner(Partner partner)
+    {
+        if (Partners.Count >= 2)
+            return;
+
+        var ExistingBrideOrGroom = Partners.Any(p => p.Role == partner.Role);
+        if (ExistingBrideOrGroom != false)
+            return;
+
+        Partners.Add(partner);
     }
 }

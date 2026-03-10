@@ -1,14 +1,6 @@
-using System.Text.Json.Serialization;
+using MyWeddingManager.Domain.constants;
 
 namespace MyWeddingManager.Domain.Entities;
-
-public static class GuestStatus
-{
-    public const string Present = "present";
-    public const string NotPresent = "not_present";
-    public const string Maybe = "maybe";
-}
-
 
 public class Guest
 {
@@ -17,16 +9,14 @@ public class Guest
     public string? Lastname { get; private set; }
     public string Status { get; private set; } = GuestStatus.Maybe;
     public int? IdTable { get; set; }
-
     public Table? Table { get; set; }
     public required int IdWedding { get; init; }
     public Wedding? Wedding { get; init; }
 
     private Guest() { } // EF Core
 
-    public Guest(int id, string firstname, string? lastname, int idWedding, int idTable)
+    public Guest(string firstname, string? lastname, int idWedding, int idTable)
     {
-        Id = id;
         Firstname = firstname;
         Lastname = lastname;
         IdWedding = idWedding;
@@ -34,24 +24,24 @@ public class Guest
 
     }
 
-    public void UpdateFirstname(String firstname)
+    public void UpdateFirstname(string firstname)
     {
-        this.Firstname = firstname;
+        Firstname = firstname;
     }
 
-    public void UpdateLastname(String lastname)
+    public void UpdateLastname(string lastname)
     {
-        this.Lastname = lastname;
+        Lastname = lastname;
     }
 
-    public void UpdateStatus(String status)
+    public void UpdateStatus(string status)
     {
-        this.Status = status;
+        Status = status;
     }
 
     public void ChangeTable(int idTable)
     {
-        this.IdTable = idTable;
+        IdTable = idTable;
     }
 }
 

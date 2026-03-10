@@ -33,6 +33,9 @@ namespace MyWeddingManager.Infrastructure.Migrations
                     b.Property<decimal>("Amount")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int?>("IdPartner")
+                        .HasColumnType("int");
+
                     b.Property<int>("IdWedding")
                         .HasColumnType("int");
 
@@ -53,11 +56,13 @@ namespace MyWeddingManager.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("IdPartner");
+
                     b.HasIndex("IdWedding");
 
                     b.ToTable("Expense", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Guest_Status", "Status IN ('paid', 'unpaid')");
+                            t.HasCheckConstraint("CK_Partner_Status", "Status IN ('paid', 'unpaid')");
                         });
                 });
 
@@ -99,8 +104,42 @@ namespace MyWeddingManager.Infrastructure.Migrations
 
                     b.ToTable("Guest", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Guest_Status", "Status IN ('present', 'maybe', 'not_present')")
-                                .HasName("CK_Guest_Status1");
+                            t.HasCheckConstraint("CK_Guest_Status", "Status IN ('present', 'maybe', 'not_present')");
+                        });
+                });
+
+            modelBuilder.Entity("MyWeddingManager.Domain.Entities.Partner", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Firstname")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("IdWedding")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Lastname")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IdWedding");
+
+                    b.ToTable("Partner", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Partner_Role", "Role IN ('bride', 'groom')");
                         });
                 });
 
@@ -135,6 +174,9 @@ namespace MyWeddingManager.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<decimal>("Budget")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<DateTime?>("Date")
                         .HasColumnType("datetime2");
 
@@ -150,11 +192,18 @@ namespace MyWeddingManager.Infrastructure.Migrations
 
             modelBuilder.Entity("MyWeddingManager.Domain.Entities.Expense", b =>
                 {
+                    b.HasOne("MyWeddingManager.Domain.Entities.Partner", "Partner")
+                        .WithMany()
+                        .HasForeignKey("IdPartner")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("MyWeddingManager.Domain.Wedding", "Wedding")
                         .WithMany("Expenses")
                         .HasForeignKey("IdWedding")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Partner");
 
                     b.Navigation("Wedding");
                 });
@@ -173,6 +222,17 @@ namespace MyWeddingManager.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Table");
+
+                    b.Navigation("Wedding");
+                });
+
+            modelBuilder.Entity("MyWeddingManager.Domain.Entities.Partner", b =>
+                {
+                    b.HasOne("MyWeddingManager.Domain.Wedding", "Wedding")
+                        .WithMany("Partners")
+                        .HasForeignKey("IdWedding")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Wedding");
                 });
@@ -198,6 +258,8 @@ namespace MyWeddingManager.Infrastructure.Migrations
                     b.Navigation("Expenses");
 
                     b.Navigation("Guests");
+
+                    b.Navigation("Partners");
 
                     b.Navigation("Tables");
                 });

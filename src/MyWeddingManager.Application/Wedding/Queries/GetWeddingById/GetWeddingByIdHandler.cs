@@ -1,8 +1,9 @@
 using AutoMapper;
-using MyWeddingManager.Application.Common.DTOS;
+using MyWeddingManager.Application.Common.Dtos;
 using MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Contracts;
 using MyWeddingManager.Domain.Entities;
 using MyWeddingManager.Infrastructure.Interfaces;
+using Microsoft.Extensions.Logging;
 
 namespace src.MyWeddingManager.Application.Wedding.Queries.GetWedding
 {
@@ -10,26 +11,23 @@ namespace src.MyWeddingManager.Application.Wedding.Queries.GetWedding
     {
         private readonly IWeddingRepository weddingRepository;
         private readonly IMapper Mapper;
-        public GetWeddingByIdHandler(IWeddingRepository weddingRepository, IMapper mapper)
+
+
+        public GetWeddingByIdHandler(IWeddingRepository weddingRepository, IMapper mapper, ILogger<GetWeddingByIdHandler> logger)
         {
             this.weddingRepository = weddingRepository;
             this.Mapper = mapper;
+
         }
 
-        public async Task<GetWeddingOutput> HandleAsync(int id)
+        public async Task<GetWeddingByIdOutput> HandleAsync(int id)
         {
+
             var wedding = await weddingRepository.GetWeddingById(id);
             if (wedding == null)
                 return null!;
 
-            return new GetWeddingOutput
-            {
-                Id = wedding.Id,
-                Title = wedding.Title,
-                Date = wedding.Date ?? DateTime.MinValue,
-                Expenses = Mapper.Map<List<ExpenseDTO>>(wedding.Expenses),
-                TotalAmount = wedding.GetTotalAmount()
-            };
+            return Mapper.Map<GetWeddingByIdOutput>(wedding);
         }
     }
 }

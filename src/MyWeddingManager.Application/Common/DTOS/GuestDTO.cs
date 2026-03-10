@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace MyWeddingManager.Application.Common.DTOS
+namespace MyWeddingManager.Application.Common.Dtos
 {
-    public class GuestDTO
+    public class GuestDto
     {
         public string Firstname { get; private set; } = string.Empty;
         public string? Lastname { get; private set; }
