@@ -1,6 +1,6 @@
 using AutoMapper;
 using Microsoft.Extensions.Logging;
-using MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Contracts;
+using MyWeddingManager.Application.Wedding.Contracts;
 using MyWeddingManager.Infrastructure.Interfaces;
 
 namespace MyWeddingManager.Application.Wedding.Queries.GetWeddingById

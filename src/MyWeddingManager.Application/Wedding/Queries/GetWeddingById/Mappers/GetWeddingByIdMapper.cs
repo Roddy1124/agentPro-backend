@@ -1,6 +1,5 @@
 using AutoMapper;
-using MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Contracts;
-using MyWeddingManager.Domain.Entities;
+using MyWeddingManager.Application.Wedding.Contracts;
 
 namespace MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Mappers
 {
@@ -9,9 +8,7 @@ namespace MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Mappers
         public GetWeddingByIdMapper()
         {
             CreateMap<Domain.Wedding, GetWeddingByIdOutputModel>()
-                .ForMember(dest => dest.TotalAmount, opt => opt.MapFrom(src => src.Expenses.Sum(e => e.Amount)))
-                .ForMember(dest => dest.Guests, opt => opt.MapFrom(src => src.Guests))
-                .ForMember(dest => dest.Expenses, opt => opt.MapFrom(src => src.Expenses));
+                .ForMember(dest => dest.TotalAmount, opt => opt.MapFrom(src => src.Expenses.Sum(e => e.Amount)));
         }
     }
 }
