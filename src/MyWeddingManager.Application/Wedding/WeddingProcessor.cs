@@ -1,17 +1,10 @@
 
-using src.MyWeddingManager.Application.Wedding.Queries.GetWedding;
+using MyWeddingManager.Application.Wedding.Queries.GetWeddingById;
 
-namespace MyWeddingManager.Application
+namespace MyWeddingManager.Application.Wedding
 {
-    public class WeddingProcessor
+    public class WeddingProcessor(GetWeddingByIdHandler getWeddingByIdHandler)
     {
-        public readonly GetWeddingByIdHandler GetWeddingByIdHandler;
-        public WeddingProcessor(GetWeddingByIdHandler getWeddingByIdHandler)
-        {
-            GetWeddingByIdHandler = getWeddingByIdHandler;
-        }
-
-
-
+        public readonly GetWeddingByIdHandler GetWeddingByIdHandler = getWeddingByIdHandler;
     }
 }

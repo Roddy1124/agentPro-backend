@@ -1,33 +1,31 @@
 using AutoMapper;
-using MyWeddingManager.Application.Common.Dtos;
-using MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Contracts;
-using MyWeddingManager.Domain.Entities;
-using MyWeddingManager.Infrastructure.Interfaces;
 using Microsoft.Extensions.Logging;
+using MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Contracts;
+using MyWeddingManager.Infrastructure.Interfaces;
 
-namespace src.MyWeddingManager.Application.Wedding.Queries.GetWedding
+namespace MyWeddingManager.Application.Wedding.Queries.GetWeddingById
 {
     public class GetWeddingByIdHandler
     {
-        private readonly IWeddingRepository weddingRepository;
-        private readonly IMapper Mapper;
+        private readonly IWeddingRepository _weddingRepository;
+        private readonly IMapper _mapper;
 
 
         public GetWeddingByIdHandler(IWeddingRepository weddingRepository, IMapper mapper, ILogger<GetWeddingByIdHandler> logger)
         {
-            this.weddingRepository = weddingRepository;
-            this.Mapper = mapper;
+            _weddingRepository = weddingRepository;
+            _mapper = mapper;
 
         }
 
-        public async Task<GetWeddingByIdOutput> HandleAsync(int id)
+        public async Task<GetWeddingByIdOutputModel> HandleAsync(int id)
         {
 
-            var wedding = await weddingRepository.GetWeddingById(id);
+            var wedding = await _weddingRepository.GetWeddingById(id);
             if (wedding == null)
                 return null!;
 
-            return Mapper.Map<GetWeddingByIdOutput>(wedding);
+            return _mapper.Map<GetWeddingByIdOutputModel>(wedding);
         }
     }
 }

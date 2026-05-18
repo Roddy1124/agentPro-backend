@@ -2,7 +2,7 @@
 
 namespace MyWeddingManager.Domain.constants
 {
-    public static class ExpenseStatus
+    public class ExpenseStatus
     {
         public const string Paid = "paid";
         public const string Unpaid = "unpaid";

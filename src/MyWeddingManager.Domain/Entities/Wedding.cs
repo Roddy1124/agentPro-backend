@@ -59,8 +59,8 @@ public class Wedding
         if (Partners.Count >= 2)
             return;
 
-        var ExistingBrideOrGroom = Partners.Any(p => p.Role == partner.Role);
-        if (ExistingBrideOrGroom != false)
+        var existingBrideOrGroom = Partners.Any(p => p.Role == partner.Role);
+        if (existingBrideOrGroom != false)
             return;
 
         Partners.Add(partner);
