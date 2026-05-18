@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace MyWeddingManager.Domain.constants
 {
-    public static class PartnerRole
+    public enum PartnerRole
     {
-        public const string Bride = "bride";
-        public const string Groom = "groom";
+        Bride,
+        Groom
     }
 }

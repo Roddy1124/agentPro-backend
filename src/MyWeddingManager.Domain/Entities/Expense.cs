@@ -9,8 +9,7 @@ namespace MyWeddingManager.Domain.Entities
         public string Title { get; private set; } = string.Empty;
         public decimal Amount { get; private set; }
         public DateTime? PaymentDueDate { get; private set; }
-        public string Status { get; private set; } = ExpenseStatus.Unpaid;
-
+        public ExpenseStatus Status { get; private set; } = ExpenseStatus.Unpaid;
         public int? IdPartner { get; private set; }
         public Partner? Partner { get; private set; }
 

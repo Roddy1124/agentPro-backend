@@ -1,4 +1,5 @@
 using MyWeddingManager.Domain;
+using MyWeddingManager.Domain.Entities;
 
 namespace MyWeddingManager.Infrastructure.Interfaces
 {

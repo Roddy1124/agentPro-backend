@@ -1,6 +1,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using MyWeddingManager.Domain;
+using MyWeddingManager.Domain.Entities;
 using MyWeddingManager.Infrastructure.Interfaces;
 
 namespace MyWeddingManager.Infrastructure.Repositories

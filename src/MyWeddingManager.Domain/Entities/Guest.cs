@@ -7,7 +7,7 @@ public class Guest
     public int Id { get; private set; }
     public string Firstname { get; private set; } = string.Empty;
     public string? Lastname { get; private set; }
-    public string Status { get; private set; } = GuestStatus.Maybe;
+    public GuestStatus Status { get; private set; } = GuestStatus.Maybe;
     public int? IdTable { get; set; }
     public Table? Table { get; set; }
     public required int IdWedding { get; init; }
@@ -34,7 +34,7 @@ public class Guest
         Lastname = lastname;
     }
 
-    public void UpdateStatus(string status)
+    public void UpdateStatus(GuestStatus status)
     {
         Status = status;
     }

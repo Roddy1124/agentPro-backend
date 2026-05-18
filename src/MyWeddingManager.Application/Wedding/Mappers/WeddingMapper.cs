@@ -7,7 +7,7 @@ namespace MyWeddingManager.Application.Wedding.Mappers
     {
         public WeddingMapper()
         {
-            CreateMap<Domain.Wedding, WeddingOutputModel>();
+            CreateMap<Domain.Entities.Wedding, WeddingOutputModel>();
         }
     }
 }

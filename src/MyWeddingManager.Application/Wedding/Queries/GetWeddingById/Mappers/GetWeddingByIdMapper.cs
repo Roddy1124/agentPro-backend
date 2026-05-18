@@ -7,7 +7,7 @@ namespace MyWeddingManager.Application.Wedding.Queries.GetWeddingById.Mappers
     {
         public GetWeddingByIdMapper()
         {
-            CreateMap<Domain.Wedding, GetWeddingByIdOutputModel>()
+            CreateMap<Domain.Entities.Wedding, GetWeddingByIdOutputModel>()
                 .ForMember(dest => dest.TotalAmount, opt => opt.MapFrom(src => src.Expenses.Sum(e => e.Amount)));
         }
     }

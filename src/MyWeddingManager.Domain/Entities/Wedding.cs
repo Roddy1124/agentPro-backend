@@ -1,7 +1,4 @@
-﻿using MyWeddingManager.Domain.constants;
-using MyWeddingManager.Domain.Entities;
-
-namespace MyWeddingManager.Domain;
+﻿namespace MyWeddingManager.Domain.Entities;
 
 public class Wedding
 {
