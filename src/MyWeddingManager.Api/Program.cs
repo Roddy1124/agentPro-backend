@@ -1,11 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using MyWeddingManager.Application;
-using MyWeddingManager.Infrastructure;
-using MyWeddingManager.Infrastructure.Interfaces;
-using MyWeddingManager.Infrastructure.Repositories;
-using System.Reflection;
-using MyWeddingManager.Application.Wedding;
-using MyWeddingManager.Application.Wedding.Queries.GetWeddingById;
+using MyWeddingManager.Infrastructure
+    ;
+using MyWeddingManager.Infrastructure.Database;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,10 +16,9 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 
-// --- Repositories & Handlers ---
-builder.Services.AddScoped<IWeddingRepository, WeddingRepository>();
-builder.Services.AddScoped<WeddingProcessor>();
-builder.Services.AddScoped<GetWeddingByIdHandler>();
+
+
+builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
 
 // --- AutoMapper ---
 builder.Services.AddAutoMapper(cfg =>

@@ -8,6 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="16.1.1" />
+    <PackageReference Include="MediatR" Version="14.1.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.3" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.3">
@@ -20,8 +22,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MyWeddingManager.Infrastructure\MyWeddingManager.Infrastructure.csproj" />
-    <ProjectReference Include="..\MyWeddingManager.Domain\MyWeddingManager.Domain.csproj" />
-    <ProjectReference Include="..\MyWeddingManager.Application\MyWeddingManager.Application.csproj" />
   </ItemGroup>
 
 </Project>

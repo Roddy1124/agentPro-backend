@@ -1,8 +1,8 @@
-namespace MyWeddingManager.Application.Wedding.Contracts
+namespace myWeddingManager_backend.Wedding.Contracts
 {
     public record GetWeddingByIdOutputModel
     {
-        public required int Id { get; init; }
+        public required string Id { get; init; }
         
         public required string Title { get; init; } 
         
