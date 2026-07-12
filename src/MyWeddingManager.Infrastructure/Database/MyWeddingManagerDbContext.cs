@@ -1,17 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using MyWeddingManager.Domain;
 using MyWeddingManager.Domain.constants;
 using MyWeddingManager.Domain.Entities;
 
-namespace MyWeddingManager.Infrastructure;
+namespace MyWeddingManager.Infrastructure.Database;
 
-public class MyWeddingManagerDbContext : DbContext
+public class MyWeddingManagerDbContext(DbContextOptions<MyWeddingManagerDbContext> options) : DbContext(options)
 {
-    public MyWeddingManagerDbContext(DbContextOptions<MyWeddingManagerDbContext> options)
-        : base(options)
-    {
-    }
-
     public DbSet<Wedding> Weddings { get; set; }
     public DbSet<Guest> Guests { get; set; }
     public DbSet<Table> Tables { get; set; }
@@ -36,22 +30,22 @@ public class MyWeddingManagerDbContext : DbContext
 
             entity.HasMany(e => e.Guests)
                 .WithOne(g => g.Wedding)
-                .HasForeignKey(g => g.IdWedding)
+                .HasForeignKey(g => g.WeddingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasMany(e => e.Expenses)
                 .WithOne(e => e.Wedding)
-                .HasForeignKey(e => e.IdWedding)
+                .HasForeignKey(e => e.WeddingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasMany(e => e.Tables)
                 .WithOne(e => e.Wedding)
-                .HasForeignKey(e => e.IdWedding)
+                .HasForeignKey(e => e.WeddingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasMany(e => e.Partners)
                 .WithOne(e => e.Wedding)
-                .HasForeignKey(e => e.IdWedding)
+                .HasForeignKey(e => e.WeddingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
         });
@@ -83,7 +77,7 @@ public class MyWeddingManagerDbContext : DbContext
 
             entity.HasOne(g => g.Table)
             .WithMany(t => t.Guests)
-            .HasForeignKey(g => g.IdTable)
+            .HasForeignKey(g => g.TableId)
             .OnDelete(DeleteBehavior.NoAction);
 
         });
@@ -111,7 +105,7 @@ public class MyWeddingManagerDbContext : DbContext
 
             entity.Property(e => e.PaymentDueDate);
 
-            entity.Property(e => e.IdWedding)
+            entity.Property(e => e.WeddingId)
                 .IsRequired();
 
             entity.Property(e => e.Status)
@@ -121,7 +115,7 @@ public class MyWeddingManagerDbContext : DbContext
 
             entity.HasOne(e => e.Wedding)
                 .WithMany(w => w.Expenses)
-                .HasForeignKey(e => e.IdWedding)
+                .HasForeignKey(e => e.WeddingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasOne(e => e.Partner)
@@ -142,17 +136,17 @@ public class MyWeddingManagerDbContext : DbContext
                 .IsRequired()
                 .HasMaxLength(200);
 
-            entity.Property(e => e.IdWedding)
+            entity.Property(e => e.WeddingId)
                 .IsRequired();
 
             entity.HasOne(t => t.Wedding)
                 .WithMany(w => w.Tables)
-                .HasForeignKey(t => t.IdWedding)
+                .HasForeignKey(t => t.WeddingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             entity.HasMany(t => t.Guests)
                  .WithOne(g => g.Table)
-                 .HasForeignKey(g => g.IdTable)
+                 .HasForeignKey(g => g.TableId)
                  .OnDelete(DeleteBehavior.NoAction);
 
         });
@@ -183,7 +177,7 @@ public class MyWeddingManagerDbContext : DbContext
 
             entity.HasOne(p => p.Wedding)
                 .WithMany(w => w.Partners)
-                .HasForeignKey(p => p.IdWedding)
+                .HasForeignKey(p => p.WeddingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
         });

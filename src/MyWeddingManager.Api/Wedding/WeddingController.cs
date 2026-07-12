@@ -1,29 +1,29 @@
 
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using MyWeddingManager.Application;
+using myWeddingManager_backend.Wedding.Commands;
+using myWeddingManager_backend.Wedding.Contracts;
+using myWeddingManager_backend.Wedding.Queries;
+
 namespace myWeddingManager_backend.Wedding
 {
     [ApiController]
     [Route("api/weddings")]
-    public class WeddingController : ControllerBase
+    public class WeddingController(IMediator mediator) : ControllerBase
     {
-        private readonly WeddingProcessor weddingProcessor;
-
-        public WeddingController(WeddingProcessor weddingProcessor)
-        {
-            this.weddingProcessor = weddingProcessor;
-        }
-
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetWeddingById(int id)
+        public async Task<ActionResult<GetWeddingByIdOutputModel>> GetWeddingById([FromRoute] string id)
         {
-            var wedding = await weddingProcessor.GetWeddingByIdHandler.HandleAsync(id);
-
-            if (wedding == null)
-            {
-                return NotFound();
-            }
-
+            var wedding = await mediator.Send(new GetWeddingById.Query(id));
+            
+            return Ok(wedding);
+        }
+        
+        [HttpPost]
+        public async Task<ActionResult<WeddingOutputModel>>  CreateWedding([FromBody] WeddingInputModel inputModel)
+        {
+            var wedding = await mediator.Send(new CreateWedding.Command(inputModel));
+            
             return Ok(wedding);
         }
 

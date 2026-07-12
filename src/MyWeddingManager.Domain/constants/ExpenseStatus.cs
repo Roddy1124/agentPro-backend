@@ -2,9 +2,9 @@
 
 namespace MyWeddingManager.Domain.constants
 {
-    public static class ExpenseStatus
+    public enum ExpenseStatus
     {
-        public const string Paid = "paid";
-        public const string Unpaid = "unpaid";
+        Paid,
+        Unpaid
     }
 }

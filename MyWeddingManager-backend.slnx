@@ -1,8 +1,5 @@
 <Solution>
-  <Folder Name="/src/">
-    <Project Path="src/MyWeddingManager.Api/MyWeddingManager.Api.csproj" />
-    <Project Path="src/MyWeddingManager.Domain/MyWeddingManager.Domain.csproj" />
-    <Project Path="src/MyWeddingManager.Infrastructure/MyWeddingManager.Infrastructure.csproj" />
-    <Project Path="src/MyWeddingManager.Application/MyWeddingManager.Application.csproj" />
-  </Folder>
+  <Project Path="src/MyWeddingManager.Api/MyWeddingManager.Api.csproj" />
+  <Project Path="src/MyWeddingManager.Domain/MyWeddingManager.Domain.csproj" />
+  <Project Path="src/MyWeddingManager.Infrastructure/MyWeddingManager.Infrastructure.csproj" />
 </Solution>

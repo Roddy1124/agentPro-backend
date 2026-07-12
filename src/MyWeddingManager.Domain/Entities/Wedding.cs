@@ -1,11 +1,8 @@
-﻿using MyWeddingManager.Domain.constants;
-using MyWeddingManager.Domain.Entities;
-
-namespace MyWeddingManager.Domain;
+﻿namespace MyWeddingManager.Domain.Entities;
 
 public class Wedding
 {
-    public int Id { get; private set; }
+    public string Id { get; private set; } = Guid.NewGuid().ToString();
     public string Title { get; private set; } = string.Empty;
     public DateTime? Date { get; private set; }
     public decimal Budget { get; private set; } = 0;
@@ -14,8 +11,12 @@ public class Wedding
     public ICollection<Expense>? Expenses { get; private set; } = new List<Expense>();
     public ICollection<Table>? Tables { get; private set; } = new List<Table>();
 
-    public Wedding() { } // EF Core
+    public Wedding()
+    {
+        Id = Guid.NewGuid().ToString();
+    } // EF Core
 
+    
     public Wedding(string title, DateTime date, decimal budget)
     {
         Title = title;
@@ -59,8 +60,8 @@ public class Wedding
         if (Partners.Count >= 2)
             return;
 
-        var ExistingBrideOrGroom = Partners.Any(p => p.Role == partner.Role);
-        if (ExistingBrideOrGroom != false)
+        var existingBrideOrGroom = Partners.Any(p => p.Role == partner.Role);
+        if (existingBrideOrGroom != false)
             return;
 
         Partners.Add(partner);

@@ -5,19 +5,21 @@ namespace MyWeddingManager.Domain.Entities
 {
     public class Expense
     {
-        public int Id { get; private set; }
+        public string Id { get; private set; }
         public string Title { get; private set; } = string.Empty;
         public decimal Amount { get; private set; }
         public DateTime? PaymentDueDate { get; private set; }
-        public string Status { get; private set; } = ExpenseStatus.Unpaid;
-
-        public int? IdPartner { get; private set; }
+        public ExpenseStatus Status { get; private set; } = ExpenseStatus.Unpaid;
+        public string? IdPartner { get; private set; }
         public Partner? Partner { get; private set; }
 
-        public int IdWedding { get; private set; }
+        public string WeddingId { get; private set; }
         public Wedding? Wedding { get; private set; }
 
-        private Expense() { } // EF Core
+        private Expense()
+        {
+            Id = Guid.NewGuid().ToString();
+        } // EF Core
 
         public Expense(string title, decimal amount, DateTime? paymentDueDate, Partner partner)
         {
