@@ -1,0 +1,107 @@
+﻿
+using Microsoft.EntityFrameworkCore;
+using AgentPro.Domain.Entities;
+
+namespace AgentPro.Infrastructure.Database;
+
+public class AgentProDbContext(
+    DbContextOptions<AgentProDbContext> options)
+    : DbContext(options)
+{
+    public DbSet<Agent> Agents { get; set; }
+    public DbSet<Player> Players { get; set; }
+    public DbSet<PlayerStats> PlayerStats { get; set; }
+    public DbSet<Contract> Contracts { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        // Agent
+        modelBuilder.Entity<Agent>(entity =>
+        {
+            entity.ToTable("Agent");
+
+            entity.HasKey(e => e.Id);
+
+            entity.Property(e => e.Name)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(e => e.Surname)
+                .IsRequired()
+                .HasMaxLength(100);
+        });
+
+        // Player
+        modelBuilder.Entity<Player>(entity =>
+        {
+            entity.ToTable("Player");
+
+            entity.HasKey(e => e.Id);
+
+            entity.Property(e => e.FirstName)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(e => e.LastName)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(e => e.PreferredFoot)
+                .IsRequired()
+                .HasConversion<string>()
+                .HasMaxLength(20);
+
+            entity.Property(e => e.Country)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(e => e.TransferValue)
+                .IsRequired();
+
+            // Un joueur possède plusieurs statistiques
+            entity.HasMany(p => p.Stats)
+                .WithOne(s => s.Player)
+                .HasForeignKey(s => s.PlayerId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Un joueur possède plusieurs contrats
+            entity.HasMany(p => p.Contracts)
+                .WithOne(c => c.Player)
+                .HasForeignKey(c => c.PlayerId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // PlayerStats
+        modelBuilder.Entity<PlayerStats>(entity =>
+        {
+            entity.ToTable("PlayerStats");
+
+            entity.HasKey(e => e.Id);
+
+            entity.Property(e => e.NbMatchs)
+                .IsRequired();
+
+            entity.Property(e => e.NbGoals)
+                .IsRequired();
+
+            entity.Property(e => e.NbAssists)
+                .IsRequired();
+        });
+
+        // Contract
+        modelBuilder.Entity<Contract>(entity =>
+        {
+            entity.ToTable("Contract");
+
+            entity.HasKey(e => e.Id);
+
+            entity.Property(e => e.StartDate)
+                .IsRequired();
+
+            entity.Property(e => e.EndDate)
+                .IsRequired();
+        });
+    }
+}

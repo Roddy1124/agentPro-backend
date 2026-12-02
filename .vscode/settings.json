@@ -6,7 +6,7 @@
     "source.fixAll": "explicit"
   },
   "dotnet.server.useOmnisharp": false,
-  "dotnet.defaultSolution": "MyWeddingManager.sln",
+  "dotnet.defaultSolution": "AgentPro.sln",
   "explorer.compactFolders": false,
   "workbench.editor.enablePreview": false
 }

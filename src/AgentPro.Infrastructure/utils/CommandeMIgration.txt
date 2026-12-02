@@ -1,0 +1,5 @@
+1. dotnet ef migrations add {NOM_MIGRATION} --project src/AgentPro.Infrastructure --startup-project src/AgentPro.Api
+2. dotnet ef database update --project src/AgentPro.Infrastructure --startup-project src/AgentPro.Api          
+
+
+1. dotnet ef migrations add {addStatusToExpense} --project src/AgentPro.Infrastructure --startup-project src/AgentPro.
