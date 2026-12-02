@@ -1,5 +1,0 @@
-1. dotnet ef migrations add {NOM_MIGRATION} --project src/MyWeddingManager.Infrastructure --startup-project src/MyWeddingManager.Api
-2. dotnet ef database update --project src/MyWeddingManager.Infrastructure --startup-project src/MyWeddingManager.Api          
-
-
-1. dotnet ef migrations add {addStatusToExpense} --project src/MyWeddingManager.Infrastructure --startup-project src/MyWeddingManager.Api
