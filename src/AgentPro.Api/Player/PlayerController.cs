@@ -26,6 +26,14 @@ namespace AgentPro_backend.Player
             
             return Ok(player);
         }
+        
+        [HttpPut("{id}")]
+        public async Task<ActionResult<PlayerOutputModel>>  UpdatePlayer(string id, [FromBody]PlayerInputModel inputModel)
+        {
+            var player = await mediator.Send(new UpdatePlayerById.Command(id, inputModel));
+            
+            return Ok(player);
+        }
 
     }
 }

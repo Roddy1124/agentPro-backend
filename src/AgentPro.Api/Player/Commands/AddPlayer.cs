@@ -16,6 +16,7 @@ public static class AddPlayer
             var player = mapper.Map<AgentPro.Domain.Entities.Player>(request.PlayerInputModel);
             await dbContext.Players.AddAsync(player, cancellationToken);
             await dbContext.SaveChangesAsync(cancellationToken);
+            
             return mapper.Map<PlayerOutputModel>(player);
         }
     }

@@ -2,13 +2,13 @@ namespace AgentPro.Domain.Entities;
 
 public class Agent
 {
-    public string Id { get; private set; }
+    public string Id { get; private set; } = Guid.NewGuid().ToString();
     public string Name { get; private set; }
     public string Surname { get; private set; }
 
-    private Agent()
+    private Agent(string id)
     {
-        Id = Guid.NewGuid().ToString();
+        Id = id;
     } // EF Core
 
     public Agent(string name, string surname)
