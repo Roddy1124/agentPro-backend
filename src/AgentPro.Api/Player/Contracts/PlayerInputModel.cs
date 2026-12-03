@@ -6,9 +6,9 @@ public record PlayerInputModel
 {
     public required string FirstName { get; init; }
     public required string LastName { get; init; }
-    public int? Height { get; init; }
-    public int? Weight { get; init; }
-    public required PreferredFoot PreferredFoot { get; init; }
+    public string? Height { get; init; }
+    public string? Weight { get; init; }
+    public  PreferredFoot? PreferredFoot { get; init; }
     public required string Country { get; init; }
     public required int TransferValue { get; init; }
 }
