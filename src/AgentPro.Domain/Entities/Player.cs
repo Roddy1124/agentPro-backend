@@ -7,11 +7,13 @@ public class Player
     public string Id { get; private set; } = Guid.NewGuid().ToString();
     public string FirstName { get; private set; }
     public string LastName { get; private set; }
-    public int? Height { get; private set; }
-    public int? Weight { get; private set; }
-    public PreferredFoot PreferredFoot { get; private set; } = PreferredFoot.Right;
+    public string? Height { get; private set; }
+    public string? Weight { get; private set; }
+    public PreferredFoot? PreferredFoot { get; private set; }
     public string Country { get; private set; }
     public int TransferValue { get; private set; }
+    
+    public int? ExternalId { get; private set; }
     public ICollection<PlayerStats> Stats { get; private set; } = new List<PlayerStats>();
     public ICollection<PlayerContract> Contracts { get; private set; } = new List<PlayerContract>();
 
@@ -28,8 +30,8 @@ public class Player
         TransferValue = transferValue;
     }
     
-    public void UpdatePlayer(string firstName, string lastName, int? height, 
-        int? weight, PreferredFoot preferredFoot,  string country,int transferValue)
+    public void UpdatePlayer(string firstName, string lastName, string? height, 
+        string? weight, PreferredFoot? preferredFoot,  string country,int transferValue)
     {
       FirstName = firstName;
       LastName = lastName;

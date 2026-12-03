@@ -47,6 +47,12 @@ public class AgentProDbContext(
             entity.Property(e => e.LastName)
                 .IsRequired()
                 .HasMaxLength(100);
+            
+            entity.Property(e => e.Height)
+                .HasMaxLength(3);
+            
+            entity.Property(e => e.Weight)
+                .HasMaxLength(3);
 
             entity.Property(e => e.PreferredFoot)
                 .IsRequired()
@@ -59,6 +65,13 @@ public class AgentProDbContext(
 
             entity.Property(e => e.TransferValue)
                 .IsRequired();
+            
+            entity.Property(e => e.ExternalId)
+                .IsRequired(false);
+
+            entity.HasIndex(e => e.ExternalId)
+                .IsUnique();
+                
 
             // Un joueur possède plusieurs statistiques
             entity.HasMany(p => p.Stats)

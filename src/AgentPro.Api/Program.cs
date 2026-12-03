@@ -1,4 +1,6 @@
 using System.Text.Json.Serialization;
+using AgentPro_backend.FootballApiService;
+using AgentPro_backend.FootballApiService.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using AgentPro.Infrastructure.Database;
 
@@ -37,6 +39,19 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
+});
+
+builder.Services.AddHttpClient<
+    IFootballApiService,
+    FootballApiService>(client =>
+{
+    client.BaseAddress =
+        new Uri("https://v3.football.api-sports.io/");
+
+    client.DefaultRequestHeaders.Add(
+        "x-apisports-key",
+        builder.Configuration["FootballApi:ApiKey"]
+    );
 });
 
 
