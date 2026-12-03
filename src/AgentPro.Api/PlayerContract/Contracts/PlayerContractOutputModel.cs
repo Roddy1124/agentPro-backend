@@ -1,6 +1,6 @@
-namespace AgentPro_backend.Contract.Contracts;
+namespace AgentPro_backend.PlayerContract.Contracts;
 
-public class ContractOutputModel
+public class PlayerContractOutputModel
 {
     public required DateTime StartDate { get; init; }
     public required DateTime EndDate { get; init; }

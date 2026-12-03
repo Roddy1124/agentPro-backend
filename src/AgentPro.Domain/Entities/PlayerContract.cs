@@ -1,18 +1,18 @@
 namespace AgentPro.Domain.Entities;
 
-public class Contract
+public class PlayerContract
 {
     public string Id { get; private set; } = Guid.NewGuid().ToString();
     public DateTime StartDate { get; private set; }
     public DateTime EndDate { get; private set; }
-    public string PlayerId { get; init; }
+    public string PlayerId { get; private set; }
     public Player Player { get; private set; }
 
-    private Contract(string id)
+    private PlayerContract(string id)
     {
         Id = id;
     }
-    public Contract(DateTime startDate, DateTime endDate, string playerId)
+    public PlayerContract(DateTime startDate, DateTime endDate, string playerId)
     {
         StartDate = startDate;
         EndDate = endDate;

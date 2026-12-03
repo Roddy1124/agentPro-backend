@@ -13,7 +13,7 @@ public class Player
     public string Country { get; private set; }
     public int TransferValue { get; private set; }
     public ICollection<PlayerStats> Stats { get; private set; } = new List<PlayerStats>();
-    public ICollection<Contract> Contracts { get; private set; } = new List<Contract>();
+    public ICollection<PlayerContract> Contracts { get; private set; } = new List<PlayerContract>();
 
     private Player(string id)
     {

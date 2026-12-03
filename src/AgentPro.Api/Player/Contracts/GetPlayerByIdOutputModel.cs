@@ -1,4 +1,4 @@
-using AgentPro_backend.Contract.Contracts;
+using AgentPro_backend.PlayerContract.Contracts;
 using AgentPro_backend.PlayerStats.Contracts;
 using AgentPro.Domain.constants;
 
@@ -15,7 +15,7 @@ namespace AgentPro_backend.Player.Contracts
         public required int TransferValue { get; init; }
         
         public List<PlayerStatsOutputModel> Stats { get; init; } = [];
-        public List<ContractOutputModel> Contracts { get; init; } = [];
+        public List<PlayerContractOutputModel> Contracts { get; init; } = [];
 
 
     }
