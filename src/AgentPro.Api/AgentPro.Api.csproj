@@ -25,12 +25,4 @@
       <ProjectReference Include="..\AgentPro.Domain\AgentPro.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Expense\Mappers\" />
-    <Folder Include="Guest\Commands\" />
-    <Folder Include="Guest\Mappers\" />
-    <Folder Include="Interfaces\" />
-    <Folder Include="Table\Mappers\" />
-  </ItemGroup>
-
 </Project>

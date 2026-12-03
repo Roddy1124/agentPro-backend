@@ -11,7 +11,7 @@ public class AgentProDbContext(
     public DbSet<Agent> Agents { get; set; }
     public DbSet<Player> Players { get; set; }
     public DbSet<PlayerStats> PlayerStats { get; set; }
-    public DbSet<Contract> Contracts { get; set; }
+    public DbSet<PlayerContract> PlayerContracts { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -91,9 +91,9 @@ public class AgentProDbContext(
         });
 
         // Contract
-        modelBuilder.Entity<Contract>(entity =>
+        modelBuilder.Entity<PlayerContract>(entity =>
         {
-            entity.ToTable("Contract");
+            entity.ToTable("PlayerContract");
 
             entity.HasKey(e => e.Id);
 
