@@ -1,4 +1,4 @@
-using AgentPro.Domain.constants;
+using AgentPro.Domain.Enums;
 
 namespace AgentPro.Domain.Entities;
 

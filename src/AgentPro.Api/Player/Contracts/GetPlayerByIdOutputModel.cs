@@ -1,6 +1,6 @@
 using AgentPro_backend.PlayerContract.Contracts;
 using AgentPro_backend.PlayerStats.Contracts;
-using AgentPro.Domain.constants;
+using AgentPro.Domain.Enums;
 
 namespace AgentPro_backend.Player.Contracts
 {

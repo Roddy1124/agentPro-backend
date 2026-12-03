@@ -1,4 +1,4 @@
-namespace AgentPro.Domain.constants;
+namespace AgentPro.Domain.Enums;
 
 public enum PreferredFoot
 {
