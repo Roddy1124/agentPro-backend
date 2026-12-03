@@ -17,6 +17,7 @@ public static class GetPlayerById
         {
             var player = await dbContext.Players
                 .Include(p => p.Stats)
+                .Include(p => p.Contracts)
                 .FirstOrDefaultAsync(
                     p => p.Id == request.Id,
                     cancellationToken
