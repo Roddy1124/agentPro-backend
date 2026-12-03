@@ -17,7 +17,7 @@ public class Player
 
     private Player(string id)
     {
-        Id = Guid.NewGuid().ToString();
+        Id = id;
     } // EF Core
 
     public Player(string firstName, string lastName, string country, int transferValue)
@@ -26,5 +26,17 @@ public class Player
         LastName = lastName;
         Country = country;
         TransferValue = transferValue;
+    }
+    
+    public void UpdatePlayer(string firstName, string lastName, int? height, 
+        int? weight, PreferredFoot preferredFoot,  string country,int transferValue)
+    {
+      FirstName = firstName;
+      LastName = lastName;
+      Height = height;
+      Weight = weight;
+      PreferredFoot = preferredFoot;
+      Country = country;
+      TransferValue = transferValue;
     }
 }

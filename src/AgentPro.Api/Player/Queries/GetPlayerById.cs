@@ -16,7 +16,6 @@ public static class GetPlayerById
         public async Task<GetPlayerByIdOutputModel> Handle(Query request, CancellationToken cancellationToken)
         {
             var player = await dbContext.Players
-                .AsNoTracking()
                 .Include(p => p.Stats)
                 .FirstOrDefaultAsync(
                     p => p.Id == request.Id,

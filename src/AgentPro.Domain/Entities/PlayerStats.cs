@@ -2,7 +2,7 @@ namespace AgentPro.Domain.Entities;
 
 public class PlayerStats
 {
-    public string Id { get; private set; }
+    public string Id { get; private set; } = Guid.NewGuid().ToString();
     public string Season { get; private set; }
     public int NbMatchs { get; private set; }
     public int NbGoals { get; private set; }
@@ -10,9 +10,9 @@ public class PlayerStats
     public string PlayerId { get; private set; }
     public Player Player { get; private set; }
 
-    private PlayerStats()
+    private PlayerStats(string id)
     {
-        Id = Guid.NewGuid().ToString();
+        Id = id;
     } // EF Core
 
     public PlayerStats(string season, int nbMatchs, int nbGoals, int nbAssists, string playerId)
