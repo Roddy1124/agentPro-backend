@@ -1,4 +1,4 @@
-namespace FootballApi.Models;
+namespace FootballApi.FbaPlayerProfile.ResponseModels;
 
 public class FbaPlayerModel
 {

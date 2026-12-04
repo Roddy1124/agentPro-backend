@@ -1,4 +1,4 @@
-using FootballApi.Contracts;
+using FootballApi.FbaPlayerProfile.Contracts;
 
 namespace FootballApi.Interfaces;
 

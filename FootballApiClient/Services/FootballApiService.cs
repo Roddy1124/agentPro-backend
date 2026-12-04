@@ -1,5 +1,5 @@
 using System.Net.Http.Json;
-using FootballApi.Contracts;
+using FootballApi.FbaPlayerProfile.Contracts;
 using FootballApi.Interfaces;
 
 namespace FootballApi.Services;
