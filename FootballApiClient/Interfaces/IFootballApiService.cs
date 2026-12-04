@@ -1,6 +1,6 @@
-using AgentPro_backend.FootballApiService.Contract;
+using FootballApi.Contracts;
 
-namespace AgentPro_backend.FootballApiService.Interfaces;
+namespace FootballApi.Interfaces;
 
 public interface IFootballApiService
 {

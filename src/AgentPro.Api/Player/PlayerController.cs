@@ -1,7 +1,7 @@
-using AgentPro_backend.FootballApiService.Interfaces;
 using AgentPro_backend.Player.Commands;
 using AgentPro_backend.Player.Contracts;
 using AgentPro_backend.Player.Queries;
+using FootballApi.Interfaces;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 

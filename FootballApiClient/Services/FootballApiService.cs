@@ -1,7 +1,8 @@
-using AgentPro_backend.FootballApiService.Contract;
-using AgentPro_backend.FootballApiService.Interfaces;
+using System.Net.Http.Json;
+using FootballApi.Contracts;
+using FootballApi.Interfaces;
 
-namespace AgentPro_backend.FootballApiService;
+namespace FootballApi.Services;
 
 public class FootballApiService(HttpClient httpClient) : IFootballApiService
 {

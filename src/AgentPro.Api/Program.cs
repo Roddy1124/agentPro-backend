@@ -1,8 +1,8 @@
 using System.Text.Json.Serialization;
-using AgentPro_backend.FootballApiService;
-using AgentPro_backend.FootballApiService.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using AgentPro.Infrastructure.Database;
+using FootballApi.Interfaces;
+using FootballApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

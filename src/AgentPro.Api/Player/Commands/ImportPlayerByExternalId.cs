@@ -1,9 +1,7 @@
-using AgentPro_backend.FootballApiService.Interfaces;
 using AgentPro_backend.Player.Contracts;
-using AgentPro.Domain.Enums;
-using AgentPro.Domain.Entities;
 using AgentPro.Infrastructure.Database;
 using AutoMapper;
+using FootballApi.Interfaces;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 

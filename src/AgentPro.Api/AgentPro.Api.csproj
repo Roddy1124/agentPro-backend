@@ -21,6 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
+      <ProjectReference Include="..\..\FootballApiClient\FootballApiClient.csproj" />
       <ProjectReference Include="..\AgentPro.Infrastructure\AgentPro.Infrastructure.csproj" />
       <ProjectReference Include="..\AgentPro.Domain\AgentPro.Domain.csproj" />
   </ItemGroup>
