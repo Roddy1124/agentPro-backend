@@ -5,12 +5,12 @@ namespace AgentPro.Domain.Entities;
 public class Player
 {
     public string Id { get; private set; } = Guid.NewGuid().ToString();
-    public string FirstName { get; private set; }
+    public string? FirstName { get; private set; }
     public string LastName { get; private set; }
     public string? Height { get; private set; }
     public string? Weight { get; private set; }
     public PreferredFoot? PreferredFoot { get; private set; }
-    public string Country { get; private set; }
+    public string Nationality { get; private set; }
     public int? TransferValue { get; private set; }
     
     public int? ExternalId { get; private set; }
@@ -23,14 +23,14 @@ public class Player
     } // EF Core
 
     public Player(string firstName, string lastName,
-        string? height, string? weight, PreferredFoot? preferredFoot, string country, int? transferValue, int? externalId)
+        string? height, string? weight, PreferredFoot? preferredFoot, string nationality, int? transferValue, int? externalId)
     {
         FirstName = firstName;
         LastName = lastName;
         Height = height;
         Weight = weight;
         PreferredFoot = preferredFoot;
-        Country = country;
+        Nationality = nationality;
         TransferValue = transferValue;
         ExternalId = externalId;
     }
@@ -38,14 +38,14 @@ public class Player
     
 
     public void UpdatePlayer(string firstName, string lastName, string? height, 
-        string? weight, PreferredFoot? preferredFoot,  string country,int transferValue)
+        string? weight, PreferredFoot? preferredFoot,  string nationality,int? transferValue)
     {
       FirstName = firstName;
       LastName = lastName;
       Height = height;
       Weight = weight;
       PreferredFoot = preferredFoot;
-      Country = country;
+      Nationality = nationality;
       TransferValue = transferValue;
     }
 }

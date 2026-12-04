@@ -1,6 +1,7 @@
 using AgentPro_backend.FootballApiService.Interfaces;
 using AgentPro_backend.Player.Contracts;
 using AgentPro.Domain.Enums;
+using AgentPro.Domain.Entities;
 using AgentPro.Infrastructure.Database;
 using AutoMapper;
 using MediatR;
@@ -43,10 +44,7 @@ public static class ImportPlayerByExternalId
             if (apiPlayer == null)
                 return null;
 
-            var player = new AgentPro.Domain.Entities.Player(
-                apiPlayer.Firstname,
-                apiPlayer.Lastname, apiPlayer.Height, apiPlayer.Weight, PreferredFoot.Right,
-                apiPlayer.Nationality, 1000, apiPlayer.Id);
+            var player = mapper.Map<AgentPro.Domain.Entities.Player>(apiResponse);
             
             await dbContext.Players.AddAsync(
                 player,

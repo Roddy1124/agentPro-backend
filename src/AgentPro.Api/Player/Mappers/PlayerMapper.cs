@@ -1,5 +1,6 @@
 using AgentPro_backend.FootballApiService.Contract;
 using AgentPro_backend.Player.Contracts;
+using AgentPro.Domain.Enums;
 using AutoMapper;
 
 namespace AgentPro_backend.Player.Mappers
@@ -13,14 +14,22 @@ namespace AgentPro_backend.Player.Mappers
             CreateMap<AgentPro.Domain.Entities.Player, GetPlayerByIdOutputModel>();
             
             CreateMap<FbaPlayerOutputModel, AgentPro.Domain.Entities.Player>()
-                .ForMember(dest => dest.ExternalId,
-                    opt => opt.MapFrom(src => src.Response[0].Player.Id))
-                .ForMember(dest => dest.FirstName,
-                    opt => opt.MapFrom(src => src.Response[0].Player.Firstname))
-                .ForMember(dest => dest.LastName,
-                    opt => opt.MapFrom(src => src.Response[0].Player.Lastname))
-                .ForMember(dest => dest.Country,
-                    opt => opt.MapFrom(src => src.Response[0].Player.Nationality));
+                .ForCtorParam("firstName", opt =>
+                    opt.MapFrom(src => src.Response![0].Player!.Firstname))
+                .ForCtorParam("lastName", opt =>
+                    opt.MapFrom(src => src.Response[0].Player.Lastname))
+                .ForCtorParam("height", opt =>
+                    opt.MapFrom(src => src.Response![0].Player!.Height))
+                .ForCtorParam("weight", opt =>
+                    opt.MapFrom(src => src.Response![0].Player!.Weight))
+                .ForCtorParam("preferredFoot", opt =>
+                    opt.MapFrom(src => (PreferredFoot?)null))
+                .ForCtorParam("nationality", opt =>
+                    opt.MapFrom(src => src.Response[0].Player.Nationality))
+                .ForCtorParam("transferValue", opt =>
+                    opt.MapFrom(src => (int?)null))
+                .ForCtorParam("externalId", opt =>
+                    opt.MapFrom(src => (int?)src.Response![0].Player.Id));;
         }
     }
 }
