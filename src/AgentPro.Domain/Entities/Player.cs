@@ -34,9 +34,7 @@ public class Player
         TransferValue = transferValue;
         ExternalId = externalId;
     }
-
     
-
     public void UpdatePlayer(string firstName, string lastName, string? height, 
         string? weight, PreferredFoot? preferredFoot,  string nationality,int? transferValue)
     {

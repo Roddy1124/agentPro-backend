@@ -17,7 +17,7 @@ namespace AgentPro_backend.Player.Mappers
                 .ForCtorParam("firstName", opt =>
                     opt.MapFrom(src => src.Response![0].Player!.Firstname))
                 .ForCtorParam("lastName", opt =>
-                    opt.MapFrom(src => src.Response[0].Player.Lastname))
+                    opt.MapFrom(src => src.Response![0].Player!.Lastname))
                 .ForCtorParam("height", opt =>
                     opt.MapFrom(src => src.Response![0].Player!.Height))
                 .ForCtorParam("weight", opt =>
@@ -25,11 +25,11 @@ namespace AgentPro_backend.Player.Mappers
                 .ForCtorParam("preferredFoot", opt =>
                     opt.MapFrom(src => (PreferredFoot?)null))
                 .ForCtorParam("nationality", opt =>
-                    opt.MapFrom(src => src.Response[0].Player.Nationality))
+                    opt.MapFrom(src => src.Response![0].Player!.Nationality))
                 .ForCtorParam("transferValue", opt =>
                     opt.MapFrom(src => (int?)null))
                 .ForCtorParam("externalId", opt =>
-                    opt.MapFrom(src => (int?)src.Response![0].Player.Id));;
+                    opt.MapFrom(src => (int?)src.Response![0].Player!.Id));
         }
     }
 }
