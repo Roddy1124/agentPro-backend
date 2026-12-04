@@ -4,6 +4,6 @@ namespace AgentPro_backend.FootballApiService.Interfaces;
 
 public interface IFootballApiService
 {
-    Task<FbaPlayerOutputModel?> GetPlayerById(int id, int season);
+    Task<FbaPlayerOutputModel?> GetPlayerById(int externalId);
     Task<FbaPlayerOutputModel?> SearchPlayer(string name);
 }

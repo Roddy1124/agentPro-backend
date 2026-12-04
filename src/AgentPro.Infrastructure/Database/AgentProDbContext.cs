@@ -49,10 +49,10 @@ public class AgentProDbContext(
                 .HasMaxLength(100);
             
             entity.Property(e => e.Height)
-                .HasMaxLength(3);
+                .HasMaxLength(10);
             
             entity.Property(e => e.Weight)
-                .HasMaxLength(3);
+                .HasMaxLength(10);
 
             entity.Property(e => e.PreferredFoot)
                 .IsRequired()

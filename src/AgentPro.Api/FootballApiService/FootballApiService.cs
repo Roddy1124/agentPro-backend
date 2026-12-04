@@ -5,10 +5,10 @@ namespace AgentPro_backend.FootballApiService;
 
 public class FootballApiService(HttpClient httpClient) : IFootballApiService
 {
-    public async Task<FbaPlayerOutputModel?> GetPlayerById(int id, int season)
+    public async Task<FbaPlayerOutputModel?> GetPlayerById(int externalId)
     {
         var response = await httpClient.GetAsync(
-            $"players?id={id}&season={season}"
+            $"players/profiles?player={externalId}"
         );
 
         response.EnsureSuccessStatusCode();
