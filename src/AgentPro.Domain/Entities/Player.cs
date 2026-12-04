@@ -13,7 +13,6 @@ public class Player
     public string Nationality { get; private set; }
     public int? TransferValue { get; private set; }
     public PlayerPosition? Position { get; private set; }
-    
     public int? ExternalId { get; private set; }
     public ICollection<PlayerStats> Stats { get; private set; } = new List<PlayerStats>();
     public ICollection<PlayerContract> Contracts { get; private set; } = new List<PlayerContract>();
@@ -22,6 +21,8 @@ public class Player
     {
         Id = id;
     } // EF Core
+
+    public Player(){}
 
     public Player(string firstName, string lastName,
         string? height, string? weight, PreferredFoot? preferredFoot, 
