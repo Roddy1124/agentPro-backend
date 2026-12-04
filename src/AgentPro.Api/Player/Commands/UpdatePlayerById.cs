@@ -29,7 +29,7 @@ public static class UpdatePlayerById
                 request.InputModel.Height, 
                 request.InputModel.Weight, 
                 request.InputModel.PreferredFoot,
-                request.InputModel.Country,
+                request.InputModel.Nationality,
                 request.InputModel.TransferValue
                 );
           

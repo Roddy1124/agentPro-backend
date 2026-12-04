@@ -1,4 +1,4 @@
-namespace AgentPro_backend.FootballApiService.Contract;
+namespace FootballApi.Models;
 
 public class FbaPlayerResponseModel
 {

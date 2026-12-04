@@ -1,6 +1,4 @@
-using AgentPro_backend.FootballApiService.Models;
-
-namespace AgentPro_backend.FootballApiService.Contract;
+namespace FootballApi.Models;
 
 public class FbaPlayerStatisticsModel
 {

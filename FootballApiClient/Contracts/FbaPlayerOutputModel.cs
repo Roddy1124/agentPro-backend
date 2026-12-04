@@ -1,7 +1,7 @@
 using System.Text.Json;
-using AgentPro_backend.FootballApiService.Models;
+using FootballApi.Models;
 
-namespace AgentPro_backend.FootballApiService.Contract;
+namespace FootballApi.Contracts;
 
 public class FbaPlayerOutputModel
 {

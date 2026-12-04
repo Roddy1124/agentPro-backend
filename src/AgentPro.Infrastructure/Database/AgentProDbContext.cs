@@ -41,7 +41,7 @@ public class AgentProDbContext(
             entity.HasKey(e => e.Id);
 
             entity.Property(e => e.FirstName)
-                .IsRequired()
+                .IsRequired(false)
                 .HasMaxLength(100);
 
             entity.Property(e => e.LastName)
@@ -49,22 +49,22 @@ public class AgentProDbContext(
                 .HasMaxLength(100);
             
             entity.Property(e => e.Height)
-                .HasMaxLength(3);
+                .HasMaxLength(10);
             
             entity.Property(e => e.Weight)
-                .HasMaxLength(3);
+                .HasMaxLength(10);
 
             entity.Property(e => e.PreferredFoot)
-                .IsRequired()
+                .IsRequired(false)
                 .HasConversion<string>()
                 .HasMaxLength(20);
 
-            entity.Property(e => e.Country)
+            entity.Property(e => e.Nationality)
                 .IsRequired()
                 .HasMaxLength(100);
 
             entity.Property(e => e.TransferValue)
-                .IsRequired();
+                .IsRequired(false);
             
             entity.Property(e => e.ExternalId)
                 .IsRequired(false);

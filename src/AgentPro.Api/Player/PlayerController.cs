@@ -1,7 +1,7 @@
-using AgentPro_backend.FootballApiService.Interfaces;
 using AgentPro_backend.Player.Commands;
 using AgentPro_backend.Player.Contracts;
 using AgentPro_backend.Player.Queries;
+using FootballApi.Interfaces;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,10 +20,10 @@ namespace AgentPro_backend.Player
             return Ok(player);
         }
         
-        [HttpGet("external/{playerId:int}")]
-        public async Task<IActionResult> GetPlayer(int playerId, [FromQuery] int season)
+        [HttpGet("external/{externalId:int}")]
+        public async Task<IActionResult> GetPlayer(int externalId)
         {
-            var player = await footballApiService.GetPlayerById(playerId, season);
+            var player = await footballApiService.GetPlayerById(externalId);
 
             if (player == null || player.Response == null || player.Response.Count == 0)
             {
@@ -51,6 +51,14 @@ namespace AgentPro_backend.Player
         public async Task<ActionResult<PlayerOutputModel>>  AddPlayer([FromBody] PlayerInputModel inputModel)
         {
             var player = await mediator.Send(new AddPlayer.Command(inputModel));
+            
+            return Ok(player);
+        }
+        
+        [HttpPost("external/{externalId:int}")]
+        public async Task<ActionResult<PlayerOutputModel>>  ImportPlayer(int externalId)
+        {
+            var player = await mediator.Send(new ImportPlayerByExternalId.Command(externalId));
             
             return Ok(player);
         }

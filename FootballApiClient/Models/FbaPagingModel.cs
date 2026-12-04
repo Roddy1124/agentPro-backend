@@ -1,4 +1,4 @@
-namespace AgentPro_backend.FootballApiService.Models;
+namespace FootballApi.Models;
 
 public class FbaPagingModel
 {

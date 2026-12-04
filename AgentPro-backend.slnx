@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/FootballApiClient/">
+    <Project Path="FootballApiClient\FootballApiClient.csproj" />
+  </Folder>
   <Project Path="src\AgentPro.Api\AgentPro.Api.csproj" />
   <Project Path="src\AgentPro.Domain\AgentPro.Domain.csproj" />
   <Project Path="src\AgentPro.Infrastructure\AgentPro.Infrastructure.csproj" />
