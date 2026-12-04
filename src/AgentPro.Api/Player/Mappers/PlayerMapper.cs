@@ -28,6 +28,8 @@ namespace AgentPro_backend.Player.Mappers
                     opt.MapFrom(src => src.Response![0].Player!.Nationality))
                 .ForCtorParam("transferValue", opt =>
                     opt.MapFrom(src => (int?)null))
+                .ForCtorParam("position", opt =>
+                    opt.MapFrom(src => (PlayerPosition?)null))
                 .ForCtorParam("externalId", opt =>
                     opt.MapFrom(src => (int?)src.Response![0].Player!.Id));
         }

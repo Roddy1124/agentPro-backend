@@ -12,6 +12,7 @@ public class Player
     public PreferredFoot? PreferredFoot { get; private set; }
     public string Nationality { get; private set; }
     public int? TransferValue { get; private set; }
+    public PlayerPosition? Position { get; private set; }
     
     public int? ExternalId { get; private set; }
     public ICollection<PlayerStats> Stats { get; private set; } = new List<PlayerStats>();
@@ -23,7 +24,8 @@ public class Player
     } // EF Core
 
     public Player(string firstName, string lastName,
-        string? height, string? weight, PreferredFoot? preferredFoot, string nationality, int? transferValue, int? externalId)
+        string? height, string? weight, PreferredFoot? preferredFoot, 
+        string nationality, int? transferValue, PlayerPosition? position, int? externalId)
     {
         FirstName = firstName;
         LastName = lastName;
@@ -32,11 +34,12 @@ public class Player
         PreferredFoot = preferredFoot;
         Nationality = nationality;
         TransferValue = transferValue;
+        Position = position;
         ExternalId = externalId;
     }
     
     public void UpdatePlayer(string firstName, string lastName, string? height, 
-        string? weight, PreferredFoot? preferredFoot,  string nationality,int? transferValue)
+        string? weight, PreferredFoot? preferredFoot,  string nationality,int? transferValue, PlayerPosition? position)
     {
       FirstName = firstName;
       LastName = lastName;
@@ -45,5 +48,6 @@ public class Player
       PreferredFoot = preferredFoot;
       Nationality = nationality;
       TransferValue = transferValue;
+      Position = position;
     }
 }
