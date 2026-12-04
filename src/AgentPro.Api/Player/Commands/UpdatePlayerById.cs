@@ -33,7 +33,8 @@ public static class UpdatePlayerById
                 inputModel.PreferredFoot,
                 inputModel.Nationality,
                 inputModel.TransferValue,
-                inputModel.Position
+                inputModel.Position,
+                inputModel.ClubId
                 );
           
             await dbContext.SaveChangesAsync(cancellationToken);

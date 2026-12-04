@@ -42,9 +42,39 @@ namespace AgentPro.Infrastructure.Migrations
                     b.ToTable("Agent", (string)null);
                 });
 
+            modelBuilder.Entity("AgentPro.Domain.Entities.Club", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("ExternalId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExternalId")
+                        .IsUnique()
+                        .HasFilter("[ExternalId] IS NOT NULL");
+
+                    b.ToTable("Club", (string)null);
+                });
+
             modelBuilder.Entity("AgentPro.Domain.Entities.Player", b =>
                 {
                     b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ClubId")
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<int?>("ExternalId")
@@ -84,6 +114,8 @@ namespace AgentPro.Infrastructure.Migrations
                         .HasColumnType("nvarchar(10)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ClubId");
 
                     b.HasIndex("ExternalId")
                         .IsUnique()
@@ -143,6 +175,16 @@ namespace AgentPro.Infrastructure.Migrations
                     b.ToTable("PlayerStats", (string)null);
                 });
 
+            modelBuilder.Entity("AgentPro.Domain.Entities.Player", b =>
+                {
+                    b.HasOne("AgentPro.Domain.Entities.Club", "Club")
+                        .WithMany("Players")
+                        .HasForeignKey("ClubId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Club");
+                });
+
             modelBuilder.Entity("AgentPro.Domain.Entities.PlayerContract", b =>
                 {
                     b.HasOne("AgentPro.Domain.Entities.Player", "Player")
@@ -163,6 +205,11 @@ namespace AgentPro.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Player");
+                });
+
+            modelBuilder.Entity("AgentPro.Domain.Entities.Club", b =>
+                {
+                    b.Navigation("Players");
                 });
 
             modelBuilder.Entity("AgentPro.Domain.Entities.Player", b =>

@@ -13,6 +13,8 @@ public class Player
     public string Nationality { get; private set; }
     public int? TransferValue { get; private set; }
     public PlayerPosition? Position { get; private set; }
+    public string? ClubId { get; private set; }
+    public Club? Club { get; private set; }
     public int? ExternalId { get; private set; }
     public ICollection<PlayerStats> Stats { get; private set; } = new List<PlayerStats>();
     public ICollection<PlayerContract> Contracts { get; private set; } = new List<PlayerContract>();
@@ -26,7 +28,7 @@ public class Player
 
     public Player(string firstName, string lastName,
         string? height, string? weight, PreferredFoot? preferredFoot, 
-        string nationality, int? transferValue, PlayerPosition? position, int? externalId)
+        string nationality, int? transferValue, PlayerPosition? position, string? clubId, int? externalId)
     {
         FirstName = firstName;
         LastName = lastName;
@@ -36,11 +38,13 @@ public class Player
         Nationality = nationality;
         TransferValue = transferValue;
         Position = position;
+        ClubId = clubId;
         ExternalId = externalId;
     }
     
-    public void UpdatePlayer(string firstName, string lastName, string? height, 
-        string? weight, PreferredFoot? preferredFoot,  string nationality,int? transferValue, PlayerPosition? position)
+    public void UpdatePlayer(string? firstName, string lastName, string? height, 
+        string? weight, PreferredFoot? preferredFoot,  string nationality,
+        int? transferValue, PlayerPosition? position,  string? clubId)
     {
       FirstName = firstName;
       LastName = lastName;
@@ -50,5 +54,6 @@ public class Player
       Nationality = nationality;
       TransferValue = transferValue;
       Position = position;
+      ClubId = clubId;
     }
 }

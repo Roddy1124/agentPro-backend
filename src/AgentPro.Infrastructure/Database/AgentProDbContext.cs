@@ -13,6 +13,7 @@ public class AgentProDbContext(
     public DbSet<Player> Players { get; set; }
     public DbSet<PlayerStats> PlayerStats { get; set; }
     public DbSet<PlayerContract> PlayerContracts { get; set; }
+    public DbSet<Club> Clubs { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -121,6 +122,34 @@ public class AgentProDbContext(
 
             entity.Property(e => e.EndDate)
                 .IsRequired();
+        });
+        
+        //Club
+        modelBuilder.Entity<Club>(entity =>
+        {
+            entity.ToTable("Club");
+
+            entity.HasKey(e => e.Id);
+
+            entity.Property(e => e.Name)
+                .IsRequired()
+                .HasMaxLength(SqlLenghts.Large);
+
+            entity.Property(e => e.Country)
+                .IsRequired()
+                .HasMaxLength(SqlLenghts.Large);
+
+            entity.Property(e => e.ExternalId)
+                .IsRequired(false);
+
+            entity.HasIndex(e => e.ExternalId)
+                .IsUnique();
+
+            entity.HasMany(p => p.Players)
+                .WithOne(s => s.Club)
+                .HasForeignKey(s => s.ClubId)
+                .OnDelete(DeleteBehavior.SetNull);
+
         });
     }
 }
