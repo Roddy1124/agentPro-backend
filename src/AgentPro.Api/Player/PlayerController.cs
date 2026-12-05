@@ -12,6 +12,14 @@ namespace AgentPro_backend.Player
     [Route("api/players")]
     public class PlayerController(IMediator mediator, IFootballApiService footballApiService) : ControllerBase
     {
+        [HttpGet]
+        public async Task<ActionResult<List<PlayerOutputModel>>> GetAllClubs()
+        {
+            var players = await mediator.Send(new GetAllPlayers.Query());
+        
+            return Ok(players);
+        }
+        
         [HttpGet("{id}")]
         public async Task<ActionResult<GetPlayerByIdOutputModel>> GetPlayerById([FromRoute] string id)
         {

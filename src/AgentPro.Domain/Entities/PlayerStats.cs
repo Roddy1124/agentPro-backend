@@ -1,6 +1,6 @@
 namespace AgentPro.Domain.Entities;
 
-public class PlayerStats
+public class PlayerStats : BaseEntity
 {
     public string Id { get; private set; } = Guid.NewGuid().ToString();
     public string Season { get; private set; }

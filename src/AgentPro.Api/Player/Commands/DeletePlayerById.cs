@@ -19,7 +19,7 @@ public static class DeletePlayerById
             if (player == null)
                 throw new KeyNotFoundException("Player not found");
 
-            dbContext.Players.Remove(player);
+            player.SoftDelete();
 
             await dbContext.SaveChangesAsync(cancellationToken);
 
