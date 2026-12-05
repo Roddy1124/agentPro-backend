@@ -30,8 +30,16 @@ public class ClubController(IMediator mediator, IFootballApiService footballApiS
     [HttpPut("{id}")]
     public async Task<ActionResult<ClubOutputModel>>  UpdateClub(string id, [FromBody]ClubInputModel inputModel)
     {
-        var player = await mediator.Send(new UpdateClub.Command(id, inputModel));
+        var player = await mediator.Send(new UpdateClubById.Command(id, inputModel));
             
         return Ok(player);
+    }
+    
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteClub(string id)
+    {
+        await mediator.Send(new DeleteClubById.Command(id));
+
+        return NoContent();
     }
 }

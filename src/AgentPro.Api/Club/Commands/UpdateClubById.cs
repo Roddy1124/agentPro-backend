@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AgentPro_backend.Club.Commands;
 
-public class UpdateClub
+public class UpdateClubById
 {
     public record Command(string Id, ClubInputModel InputModel) : IRequest<ClubOutputModel>;
     

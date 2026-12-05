@@ -70,6 +70,14 @@ namespace AgentPro_backend.Player
             
             return Ok(player);
         }
+        
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeletePlayer(string id)
+        {
+            await mediator.Send(new DeletePlayerById.Command(id));
+
+            return NoContent();
+        }
 
     }
 }
