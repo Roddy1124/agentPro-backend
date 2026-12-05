@@ -23,28 +23,28 @@ namespace AgentPro_backend.Player
         [HttpGet("external/{externalId:int}")]
         public async Task<IActionResult> GetPlayer(int externalId)
         {
-            var player = await footballApiService.GetPlayerById(externalId);
+            var apiResponse = await footballApiService.GetPlayerById(externalId);
 
-            if (player == null || player.Response == null || player.Response.Count == 0)
+            if (apiResponse.Response.Count == 0)
             {
                 return NotFound("Joueur introuvable.");
             }
 
-            return Ok(player);
+            return Ok(apiResponse);
         }
         
         [HttpGet("external/search")]
        
         public async Task<IActionResult> SearchPlayers([FromQuery] string name)
         {
-            var player = await footballApiService.SearchPlayer(name);
+            var apiResponse = await footballApiService.SearchPlayer(name);
 
-            if (player == null || player.Response == null || player.Response.Count == 0)
+            if (apiResponse.Response.Count == 0)
             {
-                return NotFound("Joueur introuvable.");
+                return NotFound("Joueurs introuvables.");
             }
 
-            return Ok(player);
+            return Ok(apiResponse);
         }
         
         [HttpPost]

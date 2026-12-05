@@ -4,7 +4,7 @@ namespace AgentPro.Domain.Entities;
 
 public class Player
 {
-    public string Id { get; private set; } = Guid.NewGuid().ToString();
+    public string Id { get; private set; }
     public string? FirstName { get; private set; }
     public string LastName { get; private set; }
     public string? Height { get; private set; }
@@ -30,6 +30,7 @@ public class Player
         string? height, string? weight, PreferredFoot? preferredFoot, 
         string nationality, int? transferValue, PlayerPosition? position, string? clubId, int? externalId)
     {
+        Id = Guid.NewGuid().ToString();
         FirstName = firstName;
         LastName = lastName;
         Height = height;

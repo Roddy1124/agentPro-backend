@@ -1,6 +1,6 @@
 namespace FootballApi.FbaPlayerProfile.ResponseModels;
 
-public class FbaPlayerModel
+public class FbaPlayerProfileModel
 {
     public int Id { get; set; }
     public string? Name { get; set; }

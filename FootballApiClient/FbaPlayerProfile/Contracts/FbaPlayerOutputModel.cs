@@ -5,10 +5,6 @@ namespace FootballApi.FbaPlayerProfile.Contracts;
 
 public class FbaPlayerOutputModel
 {
-    public string? Get { get; set; }
-    public Dictionary<string, string>? Parameters { get; set; }
-    public JsonElement Errors { get; set; }
-    public int Results { get; set; }
-    public FbaPagingModel? Paging { get; set; }
-    public List<FbaPlayerResponseModel>? Response { get; set; }
+    public FbaPlayerProfileModel? Player { get; set; }
+    public List<FbaPlayerStatisticsModel>? Statistics { get; set; }
 }

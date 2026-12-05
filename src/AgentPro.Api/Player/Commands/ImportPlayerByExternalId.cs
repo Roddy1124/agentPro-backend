@@ -42,7 +42,7 @@ public static class ImportPlayerByExternalId
             if (apiPlayer == null)
                 return null;
 
-            var player = mapper.Map<AgentPro.Domain.Entities.Player>(apiResponse);
+            var player = mapper.Map<AgentPro.Domain.Entities.Player>(apiPlayer);
             
             await dbContext.Players.AddAsync(
                 player,
