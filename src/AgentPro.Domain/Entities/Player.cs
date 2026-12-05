@@ -43,18 +43,16 @@ public class Player
         ExternalId = externalId;
     }
     
-    public void UpdatePlayer(string? firstName, string lastName, string? height, 
-        string? weight, PreferredFoot? preferredFoot,  string nationality,
-        int? transferValue, PlayerPosition? position,  string? clubId)
+    public void UpdatePlayer(Player player)
     {
-      FirstName = firstName;
-      LastName = lastName;
-      Height = height;
-      Weight = weight;
-      PreferredFoot = preferredFoot;
-      Nationality = nationality;
-      TransferValue = transferValue;
-      Position = position;
-      ClubId = clubId;
+      FirstName = player.FirstName;
+      LastName = player.LastName;
+      Height = player.Height;
+      Weight = player.Weight;
+      PreferredFoot = player.PreferredFoot;
+      Nationality = player.Nationality;
+      TransferValue = player.TransferValue;
+      Position =  player.Position;
+      ClubId = player.ClubId;
     }
 }

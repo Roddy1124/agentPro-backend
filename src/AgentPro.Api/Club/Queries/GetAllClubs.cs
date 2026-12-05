@@ -4,7 +4,7 @@ using AutoMapper;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
-namespace AgentPro_backend.Club.Commands;
+namespace AgentPro_backend.Club.Queries;
 
 public static class GetAllClubs
 {

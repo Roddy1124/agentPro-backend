@@ -1,5 +1,6 @@
 using AgentPro_backend.Club.Commands;
 using AgentPro_backend.Club.Contracts;
+using AgentPro_backend.Club.Queries;
 using FootballApi.Interfaces;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
@@ -24,5 +25,13 @@ public class ClubController(IMediator mediator, IFootballApiService footballApiS
         var club = await mediator.Send(new AddClub.Command(inputModel));
             
         return Ok(club);
+    }
+    
+    [HttpPut("{id}")]
+    public async Task<ActionResult<ClubOutputModel>>  UpdateClub(string id, [FromBody]ClubInputModel inputModel)
+    {
+        var player = await mediator.Send(new UpdateClub.Command(id, inputModel));
+            
+        return Ok(player);
     }
 }

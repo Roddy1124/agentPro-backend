@@ -22,4 +22,10 @@ public class Club
         Country = country;
         ExternalId = externalId;
     }
+
+    public void UpdateClub(Club club)
+    {
+        Name = club.Name;
+        Country = club.Country;
+    }
 }

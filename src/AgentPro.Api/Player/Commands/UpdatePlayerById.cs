@@ -8,38 +8,26 @@ namespace AgentPro_backend.Player.Commands;
 
 public static class UpdatePlayerById
 {
-    public record Command(string Id, PlayerInputModel InputModel) : IRequest<GetPlayerByIdOutputModel>;
+    public record Command(string Id, PlayerInputModel InputModel) : IRequest<PlayerOutputModel>;
     
     public class Handler(AgentProDbContext dbContext, IMapper mapper)
-        : IRequestHandler<Command, GetPlayerByIdOutputModel>
+        : IRequestHandler<Command, PlayerOutputModel>
     {
-        public async Task<GetPlayerByIdOutputModel> Handle(Command request, CancellationToken cancellationToken)
+        public async Task<PlayerOutputModel> Handle(Command request, CancellationToken cancellationToken)
         {
             var player = await dbContext.Players
-                .FirstOrDefaultAsync(
-                    p => p.Id == request.Id,
-                    cancellationToken);
+                .FirstOrDefaultAsync(p => p.Id == request.Id, cancellationToken);
 
             if (player == null)
                 throw new KeyNotFoundException("Player not found");
             
-            var inputModel = request.InputModel;;
+            var playerToUpdate = mapper.Map<AgentPro.Domain.Entities.Player>(request.InputModel);
             
-            player.UpdatePlayer(
-                inputModel.FirstName, 
-                inputModel.LastName, 
-                inputModel.Height, 
-                inputModel.Weight, 
-                inputModel.PreferredFoot,
-                inputModel.Nationality,
-                inputModel.TransferValue,
-                inputModel.Position,
-                inputModel.ClubId
-                );
+            player.UpdatePlayer(playerToUpdate);
           
             await dbContext.SaveChangesAsync(cancellationToken);
             
-            return mapper.Map<GetPlayerByIdOutputModel>(player);
+            return mapper.Map<PlayerOutputModel>(player);
         }
     }
 }
