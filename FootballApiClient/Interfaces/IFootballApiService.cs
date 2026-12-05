@@ -6,6 +6,6 @@ namespace FootballApi.Interfaces;
 
 public interface IFootballApiService
 {
-    Task<FbaApiResponse<FbaPlayerOutputModel>> GetPlayerById(int externalId);
-    Task<FbaApiResponse<FbaPlayerOutputModel>>SearchPlayer(string name);
+    Task<FbaApiResponse<FbaPlayerProfileOutputModel>> GetPlayerById(int externalId);
+    Task<FbaApiResponse<FbaPlayerProfileOutputModel>>SearchPlayer(string name);
 }

@@ -8,7 +8,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="FbaClub\" />
+      <Folder Include="FbaClub\Contracts\" />
       <Folder Include="FbaPlayerProfile\" />
       <Folder Include="FbaPlayerStats\" />
     </ItemGroup>
