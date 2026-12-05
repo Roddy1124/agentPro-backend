@@ -7,4 +7,10 @@
         <RootNamespace>FootballApi</RootNamespace>
     </PropertyGroup>
 
+    <ItemGroup>
+      <Folder Include="FbaClub\Contracts\" />
+      <Folder Include="FbaPlayerProfile\" />
+      <Folder Include="FbaPlayerStats\" />
+    </ItemGroup>
+
 </Project>

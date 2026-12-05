@@ -1,0 +1,27 @@
+namespace AgentPro.Domain.Entities;
+
+public class Club
+{
+    public string Id { get; private set; } = new Guid().ToString();
+    public string Name { get; private set; }
+    public string Country { get; private set; }
+    public int? ExternalId { get; private set; }
+    
+    public ICollection<Player> Players { get; private set; } = new List<Player>();
+    
+    private Club(string id)
+    {
+        Id = id;
+    } // EF Core
+    
+    public Club(){}
+    
+    public Club(string name, string country, int? externalId)
+    {
+        Name = name;
+        Country = country;
+        ExternalId = externalId;
+    }
+
+
+}

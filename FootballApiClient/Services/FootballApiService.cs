@@ -1,12 +1,15 @@
 using System.Net.Http.Json;
-using FootballApi.Contracts;
+using FootballApi.FbaPlayerProfile.Contracts;
+using FootballApi.FbaPlayerProfile.ResponseModels;
 using FootballApi.Interfaces;
+using FootballApi.utils;
 
 namespace FootballApi.Services;
 
 public class FootballApiService(HttpClient httpClient) : IFootballApiService
 {
-    public async Task<FbaPlayerOutputModel?> GetPlayerById(int externalId)
+
+    public async Task<FbaApiResponse<FbaPlayerProfileOutputModel>> GetPlayerById(int externalId)
     {
         var response = await httpClient.GetAsync(
             $"players/profiles?player={externalId}"
@@ -15,10 +18,11 @@ public class FootballApiService(HttpClient httpClient) : IFootballApiService
         response.EnsureSuccessStatusCode();
 
         return await response.Content
-            .ReadFromJsonAsync<FbaPlayerOutputModel>();
+            .ReadFromJsonAsync<FbaApiResponse<FbaPlayerProfileOutputModel>>() 
+               ?? throw new InvalidOperationException("The API returned an empty response.");
     }
 
-    public async Task<FbaPlayerOutputModel?> SearchPlayer(string name)
+    public async Task<FbaApiResponse<FbaPlayerProfileOutputModel>>SearchPlayer(string name)
     {
         var response = await httpClient.GetAsync(
             $"players/profiles?search={name}"
@@ -27,6 +31,7 @@ public class FootballApiService(HttpClient httpClient) : IFootballApiService
         response.EnsureSuccessStatusCode();
 
         return await response.Content
-            .ReadFromJsonAsync<FbaPlayerOutputModel>();
+            .ReadFromJsonAsync<FbaApiResponse<FbaPlayerProfileOutputModel>>() 
+               ?? throw new InvalidOperationException("The API returned an empty response.");
     }
 }

@@ -1,6 +1,7 @@
 ﻿
 using Microsoft.EntityFrameworkCore;
 using AgentPro.Domain.Entities;
+using AgentPro.Infrastructure.Constants;
 
 namespace AgentPro.Infrastructure.Database;
 
@@ -12,6 +13,7 @@ public class AgentProDbContext(
     public DbSet<Player> Players { get; set; }
     public DbSet<PlayerStats> PlayerStats { get; set; }
     public DbSet<PlayerContract> PlayerContracts { get; set; }
+    public DbSet<Club> Clubs { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -26,11 +28,11 @@ public class AgentProDbContext(
 
             entity.Property(e => e.Name)
                 .IsRequired()
-                .HasMaxLength(100);
+                .HasMaxLength(SqlLenghts.Large);
 
             entity.Property(e => e.Surname)
                 .IsRequired()
-                .HasMaxLength(100);
+                .HasMaxLength(SqlLenghts.Large);
         });
 
         // Player
@@ -42,29 +44,34 @@ public class AgentProDbContext(
 
             entity.Property(e => e.FirstName)
                 .IsRequired(false)
-                .HasMaxLength(100);
+                .HasMaxLength(SqlLenghts.Large);
 
             entity.Property(e => e.LastName)
                 .IsRequired()
-                .HasMaxLength(100);
+                .HasMaxLength(SqlLenghts.Large);
             
             entity.Property(e => e.Height)
-                .HasMaxLength(10);
+                .HasMaxLength(SqlLenghts.ExtraSmall);
             
             entity.Property(e => e.Weight)
-                .HasMaxLength(10);
+                .HasMaxLength(SqlLenghts.ExtraSmall);
 
             entity.Property(e => e.PreferredFoot)
                 .IsRequired(false)
                 .HasConversion<string>()
-                .HasMaxLength(20);
+                .HasMaxLength(SqlLenghts.Small);
 
             entity.Property(e => e.Nationality)
                 .IsRequired()
-                .HasMaxLength(100);
+                .HasMaxLength(SqlLenghts.Large);
 
             entity.Property(e => e.TransferValue)
                 .IsRequired(false);
+            
+            entity.Property(e => e.Position)
+                .IsRequired(false)
+                .HasConversion<string>()
+                .HasMaxLength(SqlLenghts.Small);
             
             entity.Property(e => e.ExternalId)
                 .IsRequired(false);
@@ -115,6 +122,34 @@ public class AgentProDbContext(
 
             entity.Property(e => e.EndDate)
                 .IsRequired();
+        });
+        
+        //Club
+        modelBuilder.Entity<Club>(entity =>
+        {
+            entity.ToTable("Club");
+
+            entity.HasKey(e => e.Id);
+
+            entity.Property(e => e.Name)
+                .IsRequired()
+                .HasMaxLength(SqlLenghts.Large);
+
+            entity.Property(e => e.Country)
+                .IsRequired()
+                .HasMaxLength(SqlLenghts.Large);
+
+            entity.Property(e => e.ExternalId)
+                .IsRequired(false);
+
+            entity.HasIndex(e => e.ExternalId)
+                .IsUnique();
+
+            entity.HasMany(p => p.Players)
+                .WithOne(s => s.Club)
+                .HasForeignKey(s => s.ClubId)
+                .OnDelete(DeleteBehavior.SetNull);
+
         });
     }
 }

@@ -23,14 +23,18 @@ public static class UpdatePlayerById
             if (player == null)
                 throw new KeyNotFoundException("Player not found");
             
+            var inputModel = request.InputModel;;
+            
             player.UpdatePlayer(
-                request.InputModel.FirstName, 
-                request.InputModel.LastName, 
-                request.InputModel.Height, 
-                request.InputModel.Weight, 
-                request.InputModel.PreferredFoot,
-                request.InputModel.Nationality,
-                request.InputModel.TransferValue
+                inputModel.FirstName, 
+                inputModel.LastName, 
+                inputModel.Height, 
+                inputModel.Weight, 
+                inputModel.PreferredFoot,
+                inputModel.Nationality,
+                inputModel.TransferValue,
+                inputModel.Position,
+                inputModel.ClubId
                 );
           
             await dbContext.SaveChangesAsync(cancellationToken);
