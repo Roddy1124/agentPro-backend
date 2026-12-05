@@ -1,4 +1,4 @@
-namespace FootballApi.FbaPlayerProfile.ResponseModels;
+namespace FootballApi.utils;
 
 public class FbaPagingModel
 {

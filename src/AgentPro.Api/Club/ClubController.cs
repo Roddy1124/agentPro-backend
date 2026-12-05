@@ -19,6 +19,32 @@ public class ClubController(IMediator mediator, IFootballApiService footballApiS
         return Ok(clubs);
     }
     
+    [HttpGet("external/{externalId:int}")]
+    public async Task<IActionResult> GetClubById(int externalId)
+    {
+        var apiResponse = await footballApiService.GetTeamById(externalId);
+
+        if (apiResponse.Response.Count == 0)
+        {
+            return NotFound("Clubs introuvables.");
+        }
+
+        return Ok(apiResponse);
+    }
+    
+    [HttpGet("external/search")]
+    public async Task<IActionResult> SearchClubs([FromQuery] string name)
+    {
+        var apiResponse = await footballApiService.SearchTeams(name);
+
+        if (apiResponse.Response.Count == 0)
+        {
+            return NotFound("Clubs introuvables.");
+        }
+
+        return Ok(apiResponse);
+    }
+    
     [HttpPost]
     public async Task<ActionResult<ClubOutputModel>>  AddClub([FromBody] ClubInputModel inputModel)
     {

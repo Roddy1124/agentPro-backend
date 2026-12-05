@@ -2,7 +2,7 @@ using AgentPro_backend.Player.Contracts;
 using AgentPro.Domain.Enums;
 using AutoMapper;
 using FootballApi.FbaPlayerProfile.Contracts;
-using FootballApi.FbaPlayerProfile.ResponseModels;
+using FootballApi.FbaPlayerProfile.Models;
 
 namespace AgentPro_backend.Player.Mappers
 {

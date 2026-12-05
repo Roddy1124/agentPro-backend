@@ -42,10 +42,9 @@ namespace AgentPro_backend.Player
         }
         
         [HttpGet("external/search")]
-       
         public async Task<IActionResult> SearchPlayers([FromQuery] string name)
         {
-            var apiResponse = await footballApiService.SearchPlayer(name);
+            var apiResponse = await footballApiService.SearchPlayers(name);
 
             if (apiResponse.Response.Count == 0)
             {
