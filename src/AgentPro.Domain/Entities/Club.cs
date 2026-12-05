@@ -2,7 +2,7 @@ namespace AgentPro.Domain.Entities;
 
 public class Club
 {
-    public string Id { get; private set; } = new Guid().ToString();
+    public string Id { get; private set; } = Guid.NewGuid().ToString();
     public string Name { get; private set; }
     public string Country { get; private set; }
     public int? ExternalId { get; private set; }
@@ -13,15 +13,19 @@ public class Club
     {
         Id = id;
     } // EF Core
-    
+
     public Club(){}
-    
     public Club(string name, string country, int? externalId)
     {
+        Id = Guid.NewGuid().ToString();
         Name = name;
         Country = country;
         ExternalId = externalId;
     }
 
-
+    public void UpdateClub(Club club)
+    {
+        Name = club.Name;
+        Country = club.Country;
+    }
 }
