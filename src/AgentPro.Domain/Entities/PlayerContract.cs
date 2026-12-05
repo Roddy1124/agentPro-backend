@@ -1,6 +1,6 @@
 namespace AgentPro.Domain.Entities;
 
-public class PlayerContract
+public class PlayerContract : BaseEntity
 {
     public string Id { get; private set; } = Guid.NewGuid().ToString();
     public DateTime StartDate { get; private set; }

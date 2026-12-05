@@ -2,7 +2,7 @@ using AgentPro.Domain.Enums;
 
 namespace AgentPro.Domain.Entities;
 
-public class Player
+public class Player : BaseEntity
 {
     public string Id { get; private set; } = Guid.NewGuid().ToString();
     public string? FirstName { get; private set; }

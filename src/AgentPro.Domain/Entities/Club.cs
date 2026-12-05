@@ -1,6 +1,6 @@
 namespace AgentPro.Domain.Entities;
 
-public class Club
+public class Club : BaseEntity
 {
     public string Id { get; private set; } = Guid.NewGuid().ToString();
     public string Name { get; private set; }
