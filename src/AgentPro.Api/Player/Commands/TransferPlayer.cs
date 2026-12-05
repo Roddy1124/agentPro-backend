@@ -16,6 +16,7 @@ public static class TransferPlayer
         public async Task<PlayerOutputModel> Handle(Command request, CancellationToken cancellationToken)
         {
             var player = await dbContext.Players
+                .Include(c => c.Club)
                 .FirstOrDefaultAsync(p => p.Id == request.Id, cancellationToken);
 
             if (player == null)

@@ -16,6 +16,7 @@ public static class GetPlayerById
         public async Task<GetPlayerByIdOutputModel> Handle(Query request, CancellationToken cancellationToken)
         {
             var player = await dbContext.Players
+                .Include(c => c.Club)
                 .Include(p => p.Stats)
                 .Include(p => p.Contracts)
                 .FirstOrDefaultAsync(
