@@ -71,6 +71,15 @@ namespace AgentPro_backend.Player
             return Ok(player);
         }
         
+        [HttpPut("{id}/transfer")]
+        public async Task<ActionResult<PlayerOutputModel>> TransferPlayer(string id, [FromQuery] string clubId)
+        {
+            var player = await mediator.Send(
+                new TransferPlayer.Command(id, clubId));
+
+            return Ok(player);
+        }
+        
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeletePlayer(string id)
         {

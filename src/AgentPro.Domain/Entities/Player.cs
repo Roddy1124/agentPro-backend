@@ -53,6 +53,10 @@ public class Player
       Nationality = player.Nationality;
       TransferValue = player.TransferValue;
       Position =  player.Position;
-      ClubId = player.ClubId;
+    }
+
+    public void TransferPlayer(string clubId)
+    {
+        ClubId = clubId;
     }
 }

@@ -13,6 +13,7 @@ namespace AgentPro_backend.Player.Contracts
         public PreferredFoot? PreferredFoot { get; init; }
         public required string Nationality { get; init; }
         public int? TransferValue { get; init; }
+        public string? CurrentClubName { get; init; }
         
         public List<PlayerStatsOutputModel> Stats { get; init; } = [];
         public List<PlayerContractOutputModel> Contracts { get; init; } = [];

@@ -10,9 +10,13 @@ namespace AgentPro_backend.Player.Mappers
     {
         public PlayerMapper()
         {
-            CreateMap<AgentPro.Domain.Entities.Player, PlayerOutputModel>();
+            CreateMap<AgentPro.Domain.Entities.Player, PlayerOutputModel>()
+                .ForMember(dest => dest.CurrentClubName, opt => opt.MapFrom(src => src.Club.Name));
+            
             CreateMap<PlayerInputModel, AgentPro.Domain.Entities.Player>();
-            CreateMap<AgentPro.Domain.Entities.Player, GetPlayerByIdOutputModel>();
+            
+            CreateMap<AgentPro.Domain.Entities.Player, GetPlayerByIdOutputModel>()
+                .ForMember(dest => dest.CurrentClubName, opt => opt.MapFrom(src => src.Club.Name));
             
             CreateMap<FbaPlayerProfileModel, AgentPro.Domain.Entities.Player>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
