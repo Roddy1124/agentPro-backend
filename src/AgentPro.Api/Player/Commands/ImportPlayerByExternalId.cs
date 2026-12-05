@@ -12,9 +12,7 @@ public static class ImportPlayerByExternalId
     public record Command(int ExternalId) : IRequest<PlayerOutputModel?>;
 
     public class Handler(
-        AgentProDbContext dbContext,
-        IMapper mapper,
-        IFootballApiService footballApiService)
+        AgentProDbContext dbContext, IMapper mapper, IFootballApiService footballApiService)
         : IRequestHandler<Command, PlayerOutputModel?>
     {
         public async Task<PlayerOutputModel?> Handle(

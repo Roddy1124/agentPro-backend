@@ -53,6 +53,14 @@ public class ClubController(IMediator mediator, IFootballApiService footballApiS
         return Ok(club);
     }
     
+    [HttpPost("external/{externalId:int}")]
+    public async Task<ActionResult<ClubOutputModel>>  ImportClub(int externalId)
+    {
+        var club = await mediator.Send(new ImportClubByExternalId.Command(externalId));
+            
+        return Ok(club);
+    }
+    
     [HttpPut("{id}")]
     public async Task<ActionResult<ClubOutputModel>>  UpdateClub(string id, [FromBody]ClubInputModel inputModel)
     {

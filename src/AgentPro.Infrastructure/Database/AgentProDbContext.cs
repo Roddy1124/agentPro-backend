@@ -136,6 +136,18 @@ public class AgentProDbContext(
             entity.Property(e => e.Country)
                 .IsRequired()
                 .HasMaxLength(SqlLenghts.Large);
+            
+            entity.Property(e => e.City)
+                .IsRequired(false)
+                .HasMaxLength(SqlLenghts.Large);
+            
+            entity.Property(e => e.Address)
+                .IsRequired(false)
+                .HasMaxLength(SqlLenghts.ExtraLarge);
+            
+            entity.Property(e => e.StadiumName)
+                .IsRequired(false)
+                .HasMaxLength(SqlLenghts.Large);
 
             entity.Property(e => e.ExternalId)
                 .IsRequired(false);

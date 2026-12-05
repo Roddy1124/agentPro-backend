@@ -4,6 +4,9 @@ public class Club : BaseEntity
 {
     public string Id { get; private set; } = Guid.NewGuid().ToString();
     public string Name { get; private set; }
+    public string? Address { get; set; }
+    public string? City { get; private set; }
+    public string? StadiumName { get; private set; }
     public string Country { get; private set; }
     public int? ExternalId { get; private set; }
     
