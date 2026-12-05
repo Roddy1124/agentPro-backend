@@ -26,4 +26,11 @@
       <ProjectReference Include="..\AgentPro.Domain\AgentPro.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Club\Commands\" />
+    <Folder Include="Club\Contracts\" />
+    <Folder Include="Club\Mappers\" />
+    <Folder Include="Club\queries\" />
+  </ItemGroup>
+
 </Project>

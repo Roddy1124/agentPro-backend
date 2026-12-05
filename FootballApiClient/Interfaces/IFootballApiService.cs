@@ -1,5 +1,4 @@
 using FootballApi.FbaPlayerProfile.Contracts;
-using FootballApi.FbaPlayerProfile.ResponseModels;
 using FootballApi.utils;
 
 namespace FootballApi.Interfaces;
