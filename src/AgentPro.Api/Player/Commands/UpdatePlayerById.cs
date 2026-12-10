@@ -8,12 +8,12 @@ namespace AgentPro_backend.Player.Commands;
 
 public static class UpdatePlayerById
 {
-    public record Command(string Id, PlayerInputModel InputModel) : IRequest<PlayerOutputModel>;
+    public record Command(string Id, UpdatePlayerInputModel InputModel) : IRequest<UpdatePlayerOutputModel>;
     
     public class Handler(AgentProDbContext dbContext, IMapper mapper)
-        : IRequestHandler<Command, PlayerOutputModel>
+        : IRequestHandler<Command, UpdatePlayerOutputModel>
     {
-        public async Task<PlayerOutputModel> Handle(Command request, CancellationToken cancellationToken)
+        public async Task<UpdatePlayerOutputModel> Handle(Command request, CancellationToken cancellationToken)
         {
             var player = await dbContext.Players
                 .FirstOrDefaultAsync(p => p.Id == request.Id, cancellationToken);
@@ -27,7 +27,7 @@ public static class UpdatePlayerById
           
             await dbContext.SaveChangesAsync(cancellationToken);
             
-            return mapper.Map<PlayerOutputModel>(player);
+            return mapper.Map<UpdatePlayerOutputModel>(player);
         }
     }
 }

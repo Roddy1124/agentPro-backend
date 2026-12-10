@@ -20,6 +20,9 @@ public static class GetAllPlayers
                 .Include(p => p.Club)
                 .ToListAsync(cancellationToken: cancellationToken);
             
+            if (players == null)
+                throw new KeyNotFoundException("Players not found");
+            
             return mapper.Map<List<PlayerOutputModel>>(players);
         }
     }

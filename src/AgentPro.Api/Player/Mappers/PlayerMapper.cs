@@ -10,6 +10,17 @@ namespace AgentPro_backend.Player.Mappers
     {
         public PlayerMapper()
         {
+             
+            CreateMap<PlayerInputModel, AgentPro.Domain.Entities.Player>();
+            
+            CreateMap<AgentPro.Domain.Entities.Player, UpdatePlayerOutputModel>();
+            
+            CreateMap<UpdatePlayerInputModel, AgentPro.Domain.Entities.Player>();
+            
+            CreateMap<AgentPro.Domain.Entities.Player, GetPlayerByIdOutputModel>()
+                .ForMember(dest => dest.CurrentClubName, opt => opt.MapFrom(src => src.Club.Name));
+
+            
             CreateMap<AgentPro.Domain.Entities.Player, PlayerOutputModel>()
                 .ForMember(dest => dest.CurrentClubName, 
                     opt => opt.MapFrom(src => src.Club.Name))
@@ -19,11 +30,6 @@ namespace AgentPro_backend.Player.Mappers
                                              (DateTime.Today < src.BirthDate.Value.ToDateTime(TimeOnly.MinValue) ? 1 : 0)
                         : (int?)null
                 ));
-            
-            CreateMap<PlayerInputModel, AgentPro.Domain.Entities.Player>();
-            
-            CreateMap<AgentPro.Domain.Entities.Player, GetPlayerByIdOutputModel>()
-                .ForMember(dest => dest.CurrentClubName, opt => opt.MapFrom(src => src.Club.Name));
             
             CreateMap<FbaPlayerProfileModel, AgentPro.Domain.Entities.Player>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())

@@ -38,7 +38,7 @@ public static class ImportPlayerByExternalId
             var apiPlayer = apiResponse.Response[0].Player;
 
             if (apiPlayer == null)
-                return null;
+                throw new KeyNotFoundException("Players not found");
 
             var player = mapper.Map<AgentPro.Domain.Entities.Player>(apiPlayer);
             
