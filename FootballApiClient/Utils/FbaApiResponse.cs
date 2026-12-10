@@ -1,5 +1,4 @@
 using System.Text.Json;
-using FootballApi.FbaPlayerProfile.ResponseModels;
 
 namespace FootballApi.utils;
 

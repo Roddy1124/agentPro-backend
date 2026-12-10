@@ -12,9 +12,7 @@ public static class ImportPlayerByExternalId
     public record Command(int ExternalId) : IRequest<PlayerOutputModel?>;
 
     public class Handler(
-        AgentProDbContext dbContext,
-        IMapper mapper,
-        IFootballApiService footballApiService)
+        AgentProDbContext dbContext, IMapper mapper, IFootballApiService footballApiService)
         : IRequestHandler<Command, PlayerOutputModel?>
     {
         public async Task<PlayerOutputModel?> Handle(
@@ -40,7 +38,7 @@ public static class ImportPlayerByExternalId
             var apiPlayer = apiResponse.Response[0].Player;
 
             if (apiPlayer == null)
-                return null;
+                throw new KeyNotFoundException("Players not found");
 
             var player = mapper.Map<AgentPro.Domain.Entities.Player>(apiPlayer);
             

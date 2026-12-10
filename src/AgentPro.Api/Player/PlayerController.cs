@@ -1,3 +1,4 @@
+using AgentPro_backend.Common.Responses;
 using AgentPro_backend.Player.Commands;
 using AgentPro_backend.Player.Contracts;
 using AgentPro_backend.Player.Queries;
@@ -13,19 +14,31 @@ namespace AgentPro_backend.Player
     public class PlayerController(IMediator mediator, IFootballApiService footballApiService) : ControllerBase
     {
         [HttpGet]
-        public async Task<ActionResult<List<PlayerOutputModel>>> GetAllClubs()
+        public async Task<ActionResult<ApiResponse<List<PlayerOutputModel>>>> GetAllPlayers()
         {
-            var players = await mediator.Send(new GetAllPlayers.Query());
-        
-            return Ok(players);
+            try
+            {
+                var players = await mediator.Send(new GetAllPlayers.Query());
+                return Ok(new ApiResponse<List<PlayerOutputModel>>(players));
+            }
+            catch (Exception e)
+            {
+                return BadRequest(new ApiResponse<List<PlayerOutputModel>>(e));
+            }
         }
         
         [HttpGet("{id}")]
-        public async Task<ActionResult<GetPlayerByIdOutputModel>> GetPlayerById([FromRoute] string id)
+        public async Task<ActionResult<ApiResponse<GetPlayerByIdOutputModel>>> GetPlayerById([FromRoute] string id)
         {
-            var player = await mediator.Send(new GetPlayerById.Query(id));
-            
-            return Ok(player);
+            try
+            {
+                var player = await mediator.Send(new GetPlayerById.Query(id));
+                return Ok(new ApiResponse<GetPlayerByIdOutputModel>(player));
+            }
+            catch (Exception e)
+            {
+               return BadRequest(new ApiResponse<GetPlayerByIdOutputModel>(e));
+            }
         }
         
         [HttpGet("external/{externalId:int}")]
@@ -42,10 +55,9 @@ namespace AgentPro_backend.Player
         }
         
         [HttpGet("external/search")]
-       
         public async Task<IActionResult> SearchPlayers([FromQuery] string name)
         {
-            var apiResponse = await footballApiService.SearchPlayer(name);
+            var apiResponse = await footballApiService.SearchPlayers(name);
 
             if (apiResponse.Response.Count == 0)
             {
@@ -56,45 +68,75 @@ namespace AgentPro_backend.Player
         }
         
         [HttpPost]
-        public async Task<ActionResult<PlayerOutputModel>>  AddPlayer([FromBody] PlayerInputModel inputModel)
+        public async Task<ActionResult<ApiResponse<PlayerOutputModel>>> AddPlayer([FromBody] PlayerInputModel inputModel)
         {
-            var player = await mediator.Send(new AddPlayer.Command(inputModel));
-            
-            return Ok(player);
+            try
+            {
+                var player = await mediator.Send(new AddPlayer.Command(inputModel));
+                return Ok(new ApiResponse<PlayerOutputModel>(player));
+            }
+            catch (Exception e)
+            {
+                return BadRequest(new ApiResponse<PlayerOutputModel>(e));
+            }
         }
         
         [HttpPost("external/{externalId:int}")]
-        public async Task<ActionResult<PlayerOutputModel>>  ImportPlayer(int externalId)
+        public async Task<ActionResult<ApiResponse<PlayerOutputModel>>> ImportPlayer(int externalId)
         {
-            var player = await mediator.Send(new ImportPlayerByExternalId.Command(externalId));
-            
-            return Ok(player);
+            try
+            {
+                var player = await mediator.Send(new ImportPlayerByExternalId.Command(externalId));
+                return Ok(new ApiResponse<PlayerOutputModel>(player));
+            }
+            catch (Exception e)
+            {
+                return BadRequest(new ApiResponse<PlayerOutputModel>(e));
+            }
         }
         
         [HttpPut("{id}")]
-        public async Task<ActionResult<PlayerOutputModel>>  UpdatePlayer(string id, [FromBody]PlayerInputModel inputModel)
+        public async Task<ActionResult<ApiResponse<UpdatePlayerOutputModel>>> UpdatePlayer(string id, [FromBody]UpdatePlayerInputModel inputModel)
         {
-            var player = await mediator.Send(new UpdatePlayerById.Command(id, inputModel));
+            try
+            {
+                var player = await mediator.Send(new UpdatePlayerById.Command(id, inputModel));
             
-            return Ok(player);
+                return Ok(new ApiResponse<UpdatePlayerOutputModel>(player));
+            }
+            catch (Exception e)
+            {
+              return BadRequest(new ApiResponse<UpdatePlayerOutputModel>(e));
+            }
         }
         
         [HttpPut("{id}/transfer")]
-        public async Task<ActionResult<PlayerOutputModel>> TransferPlayer(string id, [FromQuery] string clubId)
+        public async Task<ActionResult<ApiResponse<PlayerOutputModel>>> TransferPlayer(string id, [FromQuery] string clubId)
         {
-            var player = await mediator.Send(
-                new TransferPlayer.Command(id, clubId));
+            try
+            {
+                var player = await mediator.Send(new TransferPlayer.Command(id, clubId));
 
-            return Ok(player);
+                return Ok(new ApiResponse<PlayerOutputModel>(player));
+            }
+            catch (Exception e)
+            {
+                return BadRequest(new ApiResponse<PlayerOutputModel>(e));
+            }
         }
         
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeletePlayer(string id)
         {
-            await mediator.Send(new DeletePlayerById.Command(id));
-
-            return NoContent();
+            try
+            {
+                await mediator.Send(new DeletePlayerById.Command(id));
+                return NoContent();
+            }
+            catch (Exception e)
+            {
+               return BadRequest(e);
+            }
         }
-
     }
 }
