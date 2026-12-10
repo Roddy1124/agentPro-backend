@@ -11,7 +11,14 @@ namespace AgentPro_backend.Player.Mappers
         public PlayerMapper()
         {
             CreateMap<AgentPro.Domain.Entities.Player, PlayerOutputModel>()
-                .ForMember(dest => dest.CurrentClubName, opt => opt.MapFrom(src => src.Club.Name));
+                .ForMember(dest => dest.CurrentClubName, 
+                    opt => opt.MapFrom(src => src.Club.Name))
+                .ForMember(dest => dest.Age, opt => opt.MapFrom(src =>
+                    src.BirthDate.HasValue 
+                        ? DateTime.Today.Year - src.BirthDate.Value.Year -
+                                             (DateTime.Today < src.BirthDate.Value.ToDateTime(TimeOnly.MinValue) ? 1 : 0)
+                        : (int?)null
+                ));
             
             CreateMap<PlayerInputModel, AgentPro.Domain.Entities.Player>();
             
@@ -20,6 +27,8 @@ namespace AgentPro_backend.Player.Mappers
             
             CreateMap<FbaPlayerProfileModel, AgentPro.Domain.Entities.Player>()
                 .ForMember(dest => dest.Id, opt => opt.Ignore())
+                .ForCtorParam("birthDate", opt =>
+                    opt.MapFrom(src => ParseBirthDate(src.Birth!.Date)))
                 .ForCtorParam("preferredFoot", opt =>
                     opt.MapFrom(src => (PreferredFoot?)null))
                 .ForCtorParam("transferValue", opt =>
@@ -30,6 +39,16 @@ namespace AgentPro_backend.Player.Mappers
                     opt.MapFrom(src => (string?)null))
                 .ForCtorParam("externalId", opt =>
                     opt.MapFrom(src => (int?)src.Id));
+        }
+        
+        private static DateOnly? ParseBirthDate(string? birthDate)
+        {
+            if (string.IsNullOrWhiteSpace(birthDate))
+                return null;
+
+            return DateOnly.TryParse(birthDate, out var date)
+                ? date
+                : null;
         }
     }
 }

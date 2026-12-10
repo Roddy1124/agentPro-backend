@@ -11,6 +11,7 @@ public class Player : BaseEntity
     public string? Weight { get; private set; }
     public PreferredFoot? PreferredFoot { get; private set; }
     public string Nationality { get; private set; }
+    public DateOnly? BirthDate { get; private set; }
     public int? TransferValue { get; private set; }
     public PlayerPosition? Position { get; private set; }
     public string? ClubId { get; private set; }
@@ -28,7 +29,7 @@ public class Player : BaseEntity
 
     public Player(string firstName, string lastName,
         string? height, string? weight, PreferredFoot? preferredFoot, 
-        string nationality, int? transferValue, PlayerPosition? position, string? clubId, int? externalId)
+        string nationality, DateOnly? birthDate ,int? transferValue, PlayerPosition? position, string? clubId, int? externalId)
     {
         Id = Guid.NewGuid().ToString();
         FirstName = firstName;
@@ -37,6 +38,7 @@ public class Player : BaseEntity
         Weight = weight;
         PreferredFoot = preferredFoot;
         Nationality = nationality;
+        BirthDate = birthDate;
         TransferValue = transferValue;
         Position = position;
         ClubId = clubId;
@@ -53,6 +55,7 @@ public class Player : BaseEntity
       Nationality = player.Nationality;
       TransferValue = player.TransferValue;
       Position =  player.Position;
+      BirthDate = player.BirthDate;
     }
 
     public void TransferPlayer(string clubId)

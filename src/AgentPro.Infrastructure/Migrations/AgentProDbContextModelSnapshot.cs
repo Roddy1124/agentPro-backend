@@ -104,6 +104,9 @@ namespace AgentPro.Infrastructure.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<DateOnly?>("BirthDate")
+                        .HasColumnType("date");
+
                     b.Property<string>("ClubId")
                         .HasColumnType("nvarchar(450)");
 

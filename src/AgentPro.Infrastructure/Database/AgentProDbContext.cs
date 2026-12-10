@@ -66,6 +66,9 @@ public class AgentProDbContext(
                 .IsRequired()
                 .HasMaxLength(SqlLenghts.Large);
 
+            entity.Property(e => e.BirthDate)
+                .IsRequired(false);
+            
             entity.Property(e => e.TransferValue)
                 .IsRequired(false);
 

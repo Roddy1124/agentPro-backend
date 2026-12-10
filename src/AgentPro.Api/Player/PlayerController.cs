@@ -1,3 +1,4 @@
+using AgentPro_backend.Common.Responses;
 using AgentPro_backend.Player.Commands;
 using AgentPro_backend.Player.Contracts;
 using AgentPro_backend.Player.Queries;
@@ -21,11 +22,19 @@ namespace AgentPro_backend.Player
         }
         
         [HttpGet("{id}")]
-        public async Task<ActionResult<GetPlayerByIdOutputModel>> GetPlayerById([FromRoute] string id)
+        public async Task<ActionResult<ApiResponse<GetPlayerByIdOutputModel>>> GetPlayerById([FromRoute] string id)
         {
             var player = await mediator.Send(new GetPlayerById.Query(id));
             
-            return Ok(player);
+            var response = new ApiResponse<GetPlayerByIdOutputModel>
+            {
+                Success = true,
+                Message = "Player retrieved successfully",
+                Data = player,
+                Errors = new List<string>()
+            };
+
+            return Ok(response);
         }
         
         [HttpGet("external/{externalId:int}")]
